@@ -1451,5 +1451,27 @@
         "default": "scheme-1"
       }
     ]
+  },
+  {
+    "name": "JIVN Buy Now",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Which packs are Buy Now is set per variant in Products → variant → Metafields → Sale mode. Blank or Get Quote = Today's Rate."
+      },
+      {
+        "type": "checkbox",
+        "id": "jivn_online_payment",
+        "label": "Online payment is live",
+        "default": false,
+        "info": "Off: Buy Now orders are sent on WhatsApp at the fixed price. On: the cart shows Pay now and opens Shopify checkout. Turn on only after the payment gateway and bank transfer are set up and COD is off."
+      },
+      {
+        "type": "number",
+        "id": "jivn_min_order",
+        "label": "Minimum Buy Now order (₹, goods only)",
+        "default": 10000
+      }
+    ]
   }
 ]

@@ -21,6 +21,9 @@
       assign show_dynamic_checkout = false
     -%}
 
+    {%- comment -%} JIVN Buy Now / Today's Rate panel for the selected pack {%- endcomment -%}
+    {%- render 'jivn-buy-panel', product: product, section_id: section_id -%}
+
     <product-form
       class="product-form"
       data-hide-errors="{{ gift_card_recipient_feature_active }}"
@@ -97,8 +100,6 @@
       {%- endform -%}
     </product-form>
 
-    {%- comment -%} JIVN Quick Enquiry Buttons {%- endcomment -%}
-    {%- render 'jivn-enquiry-buttons', product: product -%}
 
   {%- else -%}
     <div class="product-form">

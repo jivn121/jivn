@@ -1,0 +1,46 @@
+{%- comment -%}
+  JIVN collection tabs: All / Buy Now / Today's Rate, with counts worked out from the collection's products.
+  Buy Now view = ?view=buynow (templates/collection.buynow.json), Today's Rate = ?view=rate.
+  A product with both kinds of packs counts in both.
+{%- endcomment -%}
+{%- liquid
+  assign jt_all = 0
+  assign jt_buy = 0
+  assign jt_rate = 0
+-%}
+{%- paginate collection.products by 250 -%}
+  {%- for p in collection.products -%}
+    {%- liquid
+      assign jt_all = jt_all | plus: 1
+      assign has_b = false
+      assign has_r = false
+      for v in p.variants
+        if v.metafields.jivn.sale_mode.value == 'Buy Now'
+          assign has_b = true
+        else
+          assign has_r = true
+        endif
+      endfor
+      if has_b
+        assign jt_buy = jt_buy | plus: 1
+      endif
+      if has_r
+        assign jt_rate = jt_rate | plus: 1
+      endif
+    -%}
+  {%- endfor -%}
+{%- endpaginate -%}
+<div class="page-width" style="padding-top:{{ section.settings.padding_top }}px">
+  <nav class="jivn-mode-tabs" aria-label="{{ 'jivn.mode.buy_now' | t }} / {{ 'jivn.mode.todays_rate' | t }}">
+    <a href="{{ collection.url }}"{% if template.suffix == blank %} aria-current="page"{% endif %}>All <span>{{ jt_all }}</span></a>
+    {%- if jt_buy > 0 -%}<a href="{{ collection.url }}?view=buynow"{% if template.suffix == 'buynow' %} aria-current="page"{% endif %}>{{ 'jivn.mode.buy_now' | t }} <span>{{ jt_buy }}</span></a>{%- endif -%}
+    {%- if jt_rate > 0 -%}<a href="{{ collection.url }}?view=rate"{% if template.suffix == 'rate' %} aria-current="page"{% endif %}>{{ 'jivn.mode.todays_rate' | t }} <span>{{ jt_rate }}</span></a>{%- endif -%}
+  </nav>
+  {%- if section.settings.note != blank -%}<p class="caption" style="margin:-.8rem 0 1.2rem">{{ section.settings.note }}</p>{%- endif -%}
+</div>
+{% schema %}
+{"name":"JIVN Buy Now tabs","settings":[
+{"type":"text","id":"note","label":"Note under the tabs","default":"Buy Now: fixed price, pay online, delivery in East & North-East India. Today's Rate: ask for the day's price on WhatsApp."},
+{"type":"range","id":"padding_top","label":"Top padding","min":0,"max":60,"step":4,"unit":"px","default":16}],
+"presets":[{"name":"JIVN Buy Now tabs"}],"enabled_on":{"templates":["collection"]}}
+{% endschema %}

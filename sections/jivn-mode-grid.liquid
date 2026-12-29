@@ -1,0 +1,54 @@
+{%- comment -%}
+  JIVN filtered product grid for the Buy Now (?view=buynow) and Today's Rate (?view=rate) collection views.
+  Shows every product in the collection that has at least one pack of the chosen kind.
+{%- endcomment -%}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'template-collection.css' | asset_url | stylesheet_tag }}
+{%- assign want_buy = false -%}
+{%- if section.settings.mode == 'buy' -%}{%- assign want_buy = true -%}{%- endif -%}
+<div class="page-width" style="padding-bottom:{{ section.settings.padding_bottom }}px">
+  <ul class="grid product-grid grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--{{ section.settings.columns_desktop }}-col-desktop" role="list">
+    {%- assign shown = 0 -%}
+    {%- paginate collection.products by 250 -%}
+      {%- for p in collection.products -%}
+        {%- liquid
+          assign keep = false
+          for v in p.variants
+            if want_buy and v.metafields.jivn.sale_mode.value == 'Buy Now'
+              assign keep = true
+              break
+            elsif want_buy == false and v.metafields.jivn.sale_mode.value != 'Buy Now'
+              assign keep = true
+              break
+            endif
+          endfor
+        -%}
+        {%- if keep -%}
+          {%- assign shown = shown | plus: 1 -%}
+          <li class="grid__item">
+            {% render 'card-product',
+              card_product: p,
+              media_aspect_ratio: 'adapt',
+              show_secondary_image: false,
+              show_vendor: false,
+              show_rating: false,
+              lazy_load: true,
+              section_id: section.id,
+              product_view_context: 'collection'
+            %}
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endpaginate -%}
+  </ul>
+  {%- if shown == 0 -%}<p>No products of this kind in this collection.</p>{%- endif -%}
+</div>
+{% schema %}
+{"name":"JIVN Buy Now grid","settings":[
+{"type":"select","id":"mode","label":"Show","options":[{"value":"buy","label":"Buy Now products"},{"value":"rate","label":"Today's Rate products"}],"default":"buy"},
+{"type":"range","id":"columns_desktop","label":"Columns on desktop","min":2,"max":6,"step":1,"default":5},
+{"type":"select","id":"columns_mobile","label":"Columns on mobile","options":[{"value":"1","label":"1"},{"value":"2","label":"2"}],"default":"2"},
+{"type":"range","id":"padding_bottom","label":"Bottom padding","min":0,"max":80,"step":4,"unit":"px","default":36}],
+"enabled_on":{"templates":["collection"]}}
+{% endschema %}

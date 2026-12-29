@@ -16,29 +16,6 @@
           "type": "title",
           "settings": {}
         },
-        "price": {
-          "type": "price",
-          "settings": {}
-        },
-        "trade-price-basis": {
-          "type": "custom_liquid",
-          "settings": {
-            "custom_liquid": "{% assign trade_variant = product.selected_or_first_available_variant %}<div class=\"jivn-trade-price-card\"><p class=\"jivn-trade-price-card__eyebrow\">INDICATIVE WHOLESALE BASIS</p><div class=\"jivn-trade-price-card__row\"><span>Selling pack value</span><strong>{{ trade_variant.price | money_with_currency }}</strong></div>{% if trade_variant.metafields.custom.price_per_uom.value != blank %}<div class=\"jivn-trade-price-card__row\"><span>Indicative rate</span><strong>{{ trade_variant.metafields.custom.price_per_uom.value | times: 100 | money }} per {{ trade_variant.metafields.custom.uom.value }}</strong></div>{% endif %}{% if trade_variant.metafields.custom.pack_size.value != blank %}<div class=\"jivn-trade-price-card__row\"><span>Complete selling pack</span><strong>{{ trade_variant.metafields.custom.pack_size.value }}</strong></div>{% endif %}{% if trade_variant.metafields.custom.base_measure.value != blank %}<div class=\"jivn-trade-price-card__row\"><span>Rate base measure</span><strong>{{ trade_variant.metafields.custom.base_measure.value }}</strong></div>{% endif %}<div class=\"jivn-trade-price-card__row\"><span>MOQ</span><strong>1 complete selling pack</strong></div>{% if trade_variant.metafields.custom.uom.value == 'ITEM' %}<p class=\"caption\">ITEM is the applicable trade count shown in the variant name—such as pieces, dozens or bundles.</p>{% endif %}<p class=\"caption\">Final spot price, GST, transport and dispatch are confirmed on enquiry.</p></div>"
-          }
-        },
-        "rate-note": {
-          "type": "text",
-          "settings": {
-            "text": "Indicative wholesale rate basis. Final spot price confirmed on enquiry.",
-            "text_style": "body"
-          }
-        },
-        "sku": {
-          "type": "sku",
-          "settings": {
-            "text_style": "body"
-          }
-        },
         "variant-picker": {
           "type": "variant_picker",
           "settings": {
@@ -55,12 +32,6 @@
           "settings": {
             "show_dynamic_checkout": false,
             "show_gift_card_recipient": false
-          }
-        },
-        "whatsapp-rate": {
-          "type": "custom_liquid",
-          "settings": {
-            "custom_liquid": "<a class=\"button button--full-width jivn-whatsapp-rate\" target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/916289484269?text={{ 'Hello JIVN Team, please share today’s rate for ' | append: product.title | append: ' — ' | append: product.selected_or_first_available_variant.title | append: ' (SKU: ' | append: product.selected_or_first_available_variant.sku | append: '). Delivery state/PIN: ' | url_encode }}\">Request Today’s Rate on WhatsApp</a><p class=\"caption\">GST invoice available. Dispatch generally within 24–48 hours after quote, payment and transport confirmation. Alternate: +91 91477 00576.</p>"
           }
         },
         "description": {
@@ -103,14 +74,9 @@
       },
       "block_order": [
         "title",
-        "price",
-        "trade-price-basis",
-        "rate-note",
-        "sku",
         "variant-picker",
         "quantity-selector",
         "buy-buttons",
-        "whatsapp-rate",
         "description",
         "collapsible-row-1",
         "collapsible-row-0",
