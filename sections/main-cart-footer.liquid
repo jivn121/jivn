@@ -97,6 +97,7 @@ function jivnPackDetails(item, qty) {
 }
 function jivnMoney(paise){return '₹'+(paise/100).toLocaleString('en-IN',{maximumFractionDigits:2});}
 function jivnCartModes(){try{return JSON.parse(document.getElementById('JivnCartModes').textContent);}catch(e){return {};}}
+function jivnTrack(event,id,value){document.dispatchEvent(new CustomEvent('jivn:track',{detail:{event:event,id:id,value:value}}));}
 function jivnCartWhatsApp(mode){
   mode=mode||'rate';
   var btn=mode==='buy'?document.getElementById('JivnPayBtn'):document.querySelector('.jivn-wa-btn');
@@ -104,6 +105,7 @@ function jivnCartWhatsApp(mode){
   var state=document.getElementById('JivnState').value.trim();
   var pin=document.getElementById('JivnPin').value.trim();
   if(!state||!/^[0-9]{6}$/.test(pin)){
+    jivnTrack('basket_enquiry_blocked',!state?(pin?'no-state':'no-state-no-pin'):(pin?'bad-pin':'no-pin'));
     alert('Please enter delivery state and a valid 6-digit PIN.');
     return;
   }
@@ -117,6 +119,7 @@ function jivnCartWhatsApp(mode){
     .then(function(data){
       var items=(data.items||[]).filter(function(it){var m=modes[it.key];return (m?m.mode:'rate')===mode;});
       if(items.length===0){
+        jivnTrack('basket_enquiry_blocked','empty-basket');
         alert('Your basket is empty. Please add products before sending an enquiry.');
         return;
       }
@@ -137,10 +140,12 @@ function jivnCartWhatsApp(mode){
       } else {
         msg+='Delivery: '+state+' - '+pin+'\nIndicative basket value: '+jivnMoney(total)+'\n\nPlease confirm final spot price, MOQ, GST, transport and dispatch.\n\nSource: jivn.in/cart\nToken: IN-BASKET'+(window.jivnSharer?'~'+window.jivnSharer:'');
       }
+      jivnTrack('basket_enquiry_sent',mode==='buy'?'IN-BUYNOW':'IN-BASKET',total/100);
       sessionStorage.setItem('jivnEnquiryPending','1');
       location.assign('https://wa.me/916289484269?text='+encodeURIComponent(msg));
     })
     .catch(function(){
+      jivnTrack('basket_enquiry_blocked','basket-not-read');
       alert('Could not read your basket. Please check your connection and try again, or contact sales@jivn.in');
     })
     .finally(function(){

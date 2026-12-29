@@ -1,0 +1,83 @@
+{%- comment -%}
+  JIVN visitor tracking (approved by Varun 29 Dec 2026). Rendered in the <head> of layout/theme.liquid.
+  The Google & YouTube app already loads the Google tag on every page. This file only adds three events to it:
+    whatsapp_tap            a tap on any link to +91 62894 84269          link_id = the token, e.g. IN-KRETA-BAR
+    basket_enquiry_sent     the basket message was handed to WhatsApp     link_id = IN-BASKET (or IN-BUYNOW)
+    basket_enquiry_blocked  Send was tapped but nothing went              link_id = the reason
+  No name, mobile, PIN or message text is sent to Google.
+  Other files announce the basket events with:
+    document.dispatchEvent(new CustomEvent('jivn:track', { detail: { event: 'basket_enquiry_sent', id: 'IN-BASKET' } }));
+  Links with no Token line get one when tapped, so Hathi Bhai knows the page the buyer wrote from.
+  Staff phones: open jivn.in/?staff=1 once and that browser is no longer counted in Google Analytics; ?staff=0 undoes it.
+  The same events go to Microsoft Clarity when it is installed; staff recordings there carry the tag visitor = staff.
+  This must run before the Google tag loads, so keep it in the head, not deferred.
+{%- endcomment -%}
+<script>
+(function () {
+  var GA = 'G-7MB44BT7B9', WA = 'wa.me/916289484269';
+  var EVENTS = { whatsapp_tap: 1, basket_enquiry_sent: 1, basket_enquiry_blocked: 1 };
+
+  // Staff browsers
+  try {
+    var m = /[?&]staff=([01])(?:&|$)/.exec(location.search);
+    if (m) {
+      if (m[1] === '1') localStorage.setItem('jivnStaff', '1'); else localStorage.removeItem('jivnStaff');
+      document.addEventListener('DOMContentLoaded', function () {
+        var n = document.createElement('div');
+        n.setAttribute('role', 'status');
+        n.textContent = m[1] === '1' ? 'Staff phone: visits from this browser are no longer counted.' : 'Visits from this browser are counted again.';
+        n.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;z-index:99;background:#075E54;color:#fff;padding:12px 16px;border-radius:10px;font-size:15px;text-align:center';
+        document.body.appendChild(n);
+        setTimeout(function () { n.remove(); }, 6000);
+      });
+    }
+    if (localStorage.getItem('jivnStaff') === '1') {
+      window['ga-disable-' + GA] = true;
+      // Clarity still records staff phones, but marked, so they can be filtered out
+      window.addEventListener('load', function () { if (typeof window.clarity === 'function') window.clarity('set', 'visitor', 'staff'); });
+    }
+  } catch (e) {}
+
+  function send(name, params, tries) {
+    if (typeof window.gtag === 'function') { window.gtag('event', name, params); return; }
+    if (tries < 20) setTimeout(function () { send(name, params, tries + 1); }, 250);
+  }
+  function track(name, id, extra) {
+    if (!EVENTS[name]) return;
+    var p = { send_to: GA, link_id: String(id || '').slice(0, 90), transport_type: 'beacon' };
+    if (extra && extra.value > 0) { p.value = extra.value; p.currency = 'INR'; }
+    send(name, p, 0);
+    // Microsoft Clarity (the Shopify app): the same event names, to filter recordings by
+    try { if (typeof window.clarity === 'function') { window.clarity('event', name); window.clarity('set', name, p.link_id); } } catch (e) {}
+  }
+
+  // The token for a link that has none: the product on a product page, otherwise the general one.
+  function tokenHere() {
+    var h = /\/products\/([A-Za-z0-9_-]+)/.exec(location.pathname);
+    return h ? 'IN-KRETA-' + h[1].toUpperCase().slice(0, 60) : 'IN-KRETA-BAR';
+  }
+  function withToken(href) {
+    var u = new URL(href);
+    var text = u.searchParams.get('text') || 'Namaste JIVN';
+    var t = /(?:^|\n)[ \t]*Token[ \t]*:[ \t]*([A-Za-z0-9_.-]+)/i.exec(text);
+    if (t) return { href: href, token: t[1] };
+    var token = tokenHere();
+    var path = location.pathname === '/' ? '' : location.pathname.slice(0, 100);
+    text += '\n\nSource: jivn.in' + path + '\nToken: ' + token;
+    return { href: 'https://' + WA + '?text=' + encodeURIComponent(text), token: token };
+  }
+  // Capture phase, registered before the share-code script, which then adds ~<code> to the token.
+  document.addEventListener('click', function (e) {
+    try {
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="' + WA + '"]') : null;
+      if (!a) return;
+      var r = withToken(a.href);
+      if (r.href !== a.href) a.href = r.href;
+      track('whatsapp_tap', r.token.toUpperCase());
+    } catch (err) {}
+  }, true);
+  document.addEventListener('jivn:track', function (e) {
+    try { track(e.detail.event, e.detail.id, e.detail); } catch (err) {}
+  });
+})();
+</script>
