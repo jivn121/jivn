@@ -170,7 +170,7 @@ function jivnCartCheck(){
     warn.hidden=false;
     warn.innerHTML=box.dataset.gati==='true'
       ?'Online orders deliver only to East and North-East India. Dhuna can go by Gati or VRL: <a href="#" onclick="jivnCartWhatsApp(\'buy\');return false;">send the order on WhatsApp for a delivery quote</a>.'
-      :'Online orders deliver only to East and North-East India. <a href="https://wa.me/916289484269" target="_blank" rel="noopener">Chat with sales on WhatsApp</a>.';
+      :'Online orders deliver only to East and North-East India. <a href="'+(window.jivnWaLink?window.jivnWaLink('Namaste JIVN, mere basket ke Buy Now items ke liye baat karni hai.\nDelivery PIN: '+pin,'jivn.in/cart','IN-BASKET'):'https://wa.me/916289484269')+'" target="_blank" rel="noopener">Chat with sales on WhatsApp</a>.';
   }
   if(btn)btn.disabled=!ok;
 }
