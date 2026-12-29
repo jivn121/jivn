@@ -294,6 +294,7 @@
     "cart": {
       "title": "Enquiry Basket",
       "caption": "Products selected for wholesale enquiry",
+      "pack_quantity_help": "Enter the number of full packs, such as bags or cartons. Final spot price, GST and transport are confirmed on enquiry.",
       "remove_title": "Remove {{ title }}",
       "estimated_total": "Enquiry summary",
       "new_estimated_total": "New estimated total",

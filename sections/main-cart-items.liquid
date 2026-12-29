@@ -45,7 +45,7 @@
 
     </div>
 
-    <p class="caption">Quantity means complete selling packs (bag/carton), not loose kilograms or pieces. Final spot price, GST and transport are confirmed on enquiry.</p>
+    <p class="caption">{{ 'sections.cart.pack_quantity_help' | t }}</p>
     <form action="{{ routes.cart_url }}" class="cart__contents critical-hidden" method="post" id="cart">
       <div class="cart__items" id="main-cart-items" data-id="{{ section.id }}">
         <div class="js-contents">
