@@ -1,0 +1,23 @@
+{%- comment -%}
+  JIVN Enquiry Buttons snippet (v6: Hinglish message with Source/Token for Hathi Bhai)
+  Usage: {%- render 'jivn-enquiry-buttons', product: product -%}
+{%- endcomment -%}
+{%- assign jv_variant = product.selected_or_first_available_variant.title -%}
+{%- assign wa_text = 'Namaste JIVN, mujhe ' | append: product.title -%}
+{%- if jv_variant != 'Default Title' -%}{%- assign wa_text = wa_text | append: ' (' | append: jv_variant | append: ')' -%}{%- endif -%}
+{%- assign wa_text = wa_text | append: ' ka aaj ka rate chahiye.|Meri quantity: ' -%}
+{%- assign jv_tok = 'IN-KRETA-' | append: product.handle | upcase -%}
+{%- assign jv_src = 'jivn.in/products/' | append: product.handle -%}
+{%- assign email_subject = 'Wholesale Enquiry: ' | append: product.title -%}
+{%- assign email_body = 'Hello JIVN Team,' | append: '%0A%0AI am interested in the following product:%0A%0AProduct: ' | append: product.title -%}
+{%- if jv_variant != 'Default Title' -%}{%- assign email_body = email_body | append: '%0AVariant: ' | append: jv_variant -%}{%- endif -%}
+{%- assign email_body = email_body | append: '%0A%0APlease share the confirmed wholesale price, minimum order quantity, and availability.%0A%0AThank you!' -%}
+<div class="jivn-enquiry-buttons" style="margin-top: 16px; display: flex; flex-direction: column; gap: 10px;">
+  <style>
+    .jivn-enquiry-buttons .jivn-wa-btn { display: flex; align-items: center; justify-content: center; gap: 8px; background: #075E54; color: #fff; text-decoration: none; min-height: 50px; padding: 0 24px; border-radius: 10px; font-weight: 700; font-size: 1.5rem; letter-spacing: 0.03em; }
+    .jivn-enquiry-buttons .jivn-wa-btn svg { width: 20px; height: 20px; fill: #fff; }
+    .jivn-enquiry-buttons .jivn-email-btn { display: flex; align-items: center; justify-content: center; gap: 8px; color: rgb(var(--color-button)); text-decoration: none; min-height: 48px; padding: 0 24px; border-radius: 10px; border: 1px solid rgba(var(--color-button), 0.5); font-weight: 600; font-size: 1.4rem; }
+  </style>
+  <a href="{%- render 'jivn-wa-link', text: wa_text, src: jv_src, tok: jv_tok -%}" class="jivn-wa-btn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>WhatsApp par aaj ka rate poochho</a>
+  <a href="mailto:sales@jivn.in?subject={{ email_subject | url_encode }}&body={{ email_body }}" class="jivn-email-btn">&#9993; Enquire via Email</a>
+</div>

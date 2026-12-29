@@ -1,0 +1,23 @@
+{%- comment -%}
+  R23 (approved by Varun 11 Nov 2026): a Sathi or salesman shares a jivn.in link with ?s=<code>. The code is kept on this
+  phone for 30 days and added to every WhatsApp token as ~<code>, so Hathi Bhai can tell the office who brought the
+  shop. Information only: the Sathi and commission do not change. No personal data is stored.
+{%- endcomment -%}
+<script>
+(function () {
+  try {
+    var K = 'jivnSharer', DAY = 864e5;
+    var m = /[?&]s=([A-Za-z0-9]{2,20})(?:&|$)/.exec(location.search);
+    if (m) localStorage.setItem(K, JSON.stringify({ c: m[1].toUpperCase(), t: Date.now() }));
+    var v = JSON.parse(localStorage.getItem(K) || 'null');
+    if (!v || !v.c || Date.now() - v.t > 30 * DAY) return;
+    window.jivnSharer = v.c;
+    var fix = function (a) {
+      if (!a || !a.href || a.href.indexOf('wa.me/916289484269') < 0 || a.getAttribute('data-jvs')) return;
+      a.href = a.href.replace(/(Token%3A%20[A-Za-z0-9_.-]+)/, '$1~' + v.c);
+      a.setAttribute('data-jvs', '1');
+    };
+    document.addEventListener('click', function (e) { fix(e.target && e.target.closest ? e.target.closest('a[href*="wa.me/916289484269"]') : null); }, true);
+  } catch (e) {}
+})();
+</script>

@@ -1,0 +1,187 @@
+{% doc %}
+  @prompt
+    Update only the homepage of the unpublished duplicate theme, preserving all existing functionality and leaving the live theme untouched. Keep the existing hero headline exactly: “Ek WhatsApp message karo. Kal subah maal dukaan par.” Add the eyebrow “Wholesale market desk · Posta Bazaar, Kolkata” above it and the supporting line “Wholesale spices, dry fruits, puja supplies and market-linked lots from Posta Bazaar. Aaj ka rate WhatsApp par paaiye.” below it. Preserve the existing WhatsApp Order and Products Dekho buttons, labels, destinations, and meaning. Replace the existing IndiaMART review-management link with the text “Why wholesale buyers choose JIVN →” linking to “/pages/why-jivn”, while preserving all testimonials, rating, and buyer quotes and inventing no review count. Set homepage WhatsApp buttons to background #075E54 with white text and slightly darker hover states, and orange primary CTA buttons to #9B3D00 with white text and slightly darker hover states. Preserve secondary button styling. Add a compact, mobile-friendly wholesale trust strip directly below the hero and before the category icons, with heading “Wholesale market desk”, body “Market-linked rates, complete pack information and WhatsApp quotations from Posta Bazaar.”, and facts “GST/FSSAI billing”, “24–48 hr dispatch”, and “850+ vyapari network”. Add clearly visible accessible keyboard focus styling to the new hero links and trust-strip link using a dark outline with a white offset. Do not change products, prices, inventory, collections, orders, customers, checkout, enquiry basket logic, WhatsApp numbers, product URLs, or app embeds. Do not modify, publish, rename, delete, or deactivate the live theme. Do not publish the duplicate theme.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-wholesale-home-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    color: #2c1a0e;
+  }
+
+  .ai-wholesale-home-{{ ai_gen_id }}__hero {
+    background: {{ block.settings.hero_background }};
+    padding: 48px 24px;
+    text-align: center;
+  }
+
+  .ai-wholesale-home-{{ ai_gen_id }}__eyebrow {
+    margin: 0 0 12px;
+    color: #075e54;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  .ai-wholesale-home-{{ ai_gen_id }}__heading {
+    max-width: 760px;
+    margin: 0 auto 16px;
+    font-size: clamp(30px, 5vw, 56px);
+    line-height: 1.08;
+  }
+
+  .ai-wholesale-home-{{ ai_gen_id }}__supporting {
+    max-width: 720px;
+    margin: 0 auto 26px;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  .ai-wholesale-home-{{ ai_gen_id }}__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .ai-wholesale-home-{{ ai_gen_id }}__button {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color .2s ease;
+  }
+
+  .ai-wholesale-home-{{ ai_gen_id }}__button:focus-visible,
+  .ai-wholesale-home-{{ ai_gen_id }}__trust-link:focus-visible {
+    outline: 3px solid #2c1a0e;
+    outline-offset: 4px;
+    box-shadow: 0 0 0 7px #fff;
+  }
+
+  .ai-wholesale-home-{{ ai_gen_id }}__button--whatsapp {
+    background: #075E54;
+    color: #fff;
+  }
+
+  .ai-wholesale-home-{{ ai_gen_id }}__button--whatsapp:hover {
+    background: #04463f;
+    color: #fff;
+  }
+
+  .ai-wholesale-home-{{ ai_gen_id }}__button--primary {
+    background: #9B3D00;
+    color: #fff;
+  }
+
+  .ai-wholesale-home-{{ ai_gen_id }}__button--primary:hover {
+    background: #702c00;
+    color: #fff;
+  }
+
+  .ai-wholesale-home-{{ ai_gen_id }}__trust {
+    background: #075e54;
+    color: #fff;
+    padding: 22px 20px;
+  }
+
+  .ai-wholesale-home-{{ ai_gen_id }}__trust-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 18px 28px;
+    align-items: center;
+  }
+
+  .ai-wholesale-home-{{ ai_gen_id }}__trust h2 {
+    margin: 0 0 5px;
+    font-size: 20px;
+  }
+
+  .ai-wholesale-home-{{ ai_gen_id }}__trust p {
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  .ai-wholesale-home-{{ ai_gen_id }}__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  .ai-wholesale-home-{{ ai_gen_id }}__fact {
+    padding: 8px 10px;
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .ai-wholesale-home-{{ ai_gen_id }}__trust-link {
+    color: #fff;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-wholesale-home-{{ ai_gen_id }}__hero { padding: 34px 16px; }
+    .ai-wholesale-home-{{ ai_gen_id }}__supporting { font-size: 15px; }
+    .ai-wholesale-home-{{ ai_gen_id }}__button { width: 100%; }
+    .ai-wholesale-home-{{ ai_gen_id }}__trust-inner { grid-template-columns: 1fr; }
+    .ai-wholesale-home-{{ ai_gen_id }}__facts { justify-content: flex-start; }
+  }
+{% endstyle %}
+
+<div class="ai-wholesale-home-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-wholesale-home-{{ ai_gen_id }}__hero">
+    <p class="ai-wholesale-home-{{ ai_gen_id }}__eyebrow">Wholesale market desk · Posta Bazaar, Kolkata</p>
+    <h1 class="ai-wholesale-home-{{ ai_gen_id }}__heading">Ek WhatsApp message karo. Kal subah maal dukaan par.</h1>
+    <p class="ai-wholesale-home-{{ ai_gen_id }}__supporting">Wholesale spices, dry fruits, puja supplies and market-linked lots from Posta Bazaar. Aaj ka rate WhatsApp par paaiye.</p>
+    <div class="ai-wholesale-home-{{ ai_gen_id }}__actions">
+      <a class="ai-wholesale-home-{{ ai_gen_id }}__button ai-wholesale-home-{{ ai_gen_id }}__button--whatsapp" href="{{ block.settings.whatsapp_link }}">{{ block.settings.whatsapp_label }}</a>
+      <a class="ai-wholesale-home-{{ ai_gen_id }}__button ai-wholesale-home-{{ ai_gen_id }}__button--primary" href="{{ block.settings.products_link }}">{{ block.settings.products_label }}</a>
+    </div>
+  </div>
+  <div class="ai-wholesale-home-{{ ai_gen_id }}__trust">
+    <div class="ai-wholesale-home-{{ ai_gen_id }}__trust-inner">
+      <div>
+        <h2>Wholesale market desk</h2>
+        <p>Market-linked rates, complete pack information and WhatsApp quotations from Posta Bazaar.</p>
+      </div>
+      <div class="ai-wholesale-home-{{ ai_gen_id }}__facts">
+        <span class="ai-wholesale-home-{{ ai_gen_id }}__fact">GST/FSSAI billing</span>
+        <span class="ai-wholesale-home-{{ ai_gen_id }}__fact">24–48 hr dispatch</span>
+        <span class="ai-wholesale-home-{{ ai_gen_id }}__fact">850+ vyapari network</span>
+        <a class="ai-wholesale-home-{{ ai_gen_id }}__trust-link" href="/pages/why-jivn">Why wholesale buyers choose JIVN →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Wholesale hero desk",
+  "settings": [
+    { "type": "range", "id": "desktop_width_percent", "label": "Desktop width", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 100 },
+    { "type": "color", "id": "hero_background", "label": "Hero background", "default": "#fff7ed" },
+    { "type": "text", "id": "whatsapp_label", "label": "WhatsApp label", "default": "WhatsApp Order" },
+    { "type": "url", "id": "whatsapp_link", "label": "WhatsApp destination" },
+    { "type": "text", "id": "products_label", "label": "Products label", "default": "Products Dekho" },
+    { "type": "url", "id": "products_link", "label": "Products destination" }
+  ],
+  "presets": [{ "name": "Wholesale hero desk" }],
+  "tag": null,
+  "class": "wholesale-hero-desk"
+}
+{% endschema %}

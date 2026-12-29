@@ -1,0 +1,135 @@
+{% doc %}
+  @prompt
+    On Shopify theme ID 157859250339, create one new compact homepage Custom Liquid section named “Burrabazar Stock Window” and place it immediately below the existing wholesale trust strip and above the category icons. Do not modify, remove, move, or replace any other section or behavior, including the hero, wholesale trust strip, products, testimonials, navigation, product data, or WhatsApp behavior. The section must contain: eyebrow “Fresh from Burrabazar”; heading “See what’s arriving at JIVN”; supporting text “Real wholesale stock, packs and lot updates from Mahabir Stores.”; a responsive 16:9 YouTube iframe using exactly this embed URL: https://www.youtube.com/embed/qy9c2CGweDY?autoplay=1&mute=1&loop=1&playlist=qy9c2CGweDY&controls=1&playsinline=1&rel=0&modestbranding=1; lazy loading; an accessible iframe title; rounded corners; modest spacing; maximum content width approximately 620px; no horizontal overflow; JIVN colours; and a visible keyboard focus state on the link below the video. Add the link text “View all lot photos and updates →” pointing to /pages/instagram. Keep the design mobile-responsive. Save only to this unpublished duplicate theme and do not publish it.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-burrabazar-stock-window-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    overflow: hidden;
+    padding: 24px 16px;
+    color: #2c1a0e;
+    background: #fffaf5;
+  }
+
+  .ai-burrabazar-stock-window__content-{{ ai_gen_id }} {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .ai-burrabazar-stock-window__eyebrow-{{ ai_gen_id }} {
+    margin: 0 0 8px;
+    color: #b34d08;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .ai-burrabazar-stock-window__heading-{{ ai_gen_id }} {
+    margin: 0;
+    color: #2c1a0e;
+    font-size: clamp(24px, 4vw, 34px);
+    line-height: 1.15;
+  }
+
+  .ai-burrabazar-stock-window__text-{{ ai_gen_id }} {
+    max-width: 540px;
+    margin: 10px auto 18px;
+    color: #4d392d;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .ai-burrabazar-stock-window__video-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #2c1a0e;
+    aspect-ratio: 16 / 9;
+  }
+
+  .ai-burrabazar-stock-window__video-{{ ai_gen_id }} iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .ai-burrabazar-stock-window__link-{{ ai_gen_id }} {
+    display: inline-block;
+    margin-top: 16px;
+    color: #9b3f00;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .ai-burrabazar-stock-window__link-{{ ai_gen_id }}:hover {
+    color: #6f2d00;
+  }
+
+  .ai-burrabazar-stock-window__link-{{ ai_gen_id }}:focus-visible {
+    outline: 3px solid #2c1a0e;
+    outline-offset: 4px;
+    border-radius: 3px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-burrabazar-stock-window-{{ ai_gen_id }} {
+      padding: 20px 12px;
+    }
+  }
+{% endstyle %}
+
+<div class="ai-burrabazar-stock-window-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-burrabazar-stock-window__content-{{ ai_gen_id }}">
+    <p class="ai-burrabazar-stock-window__eyebrow-{{ ai_gen_id }}">Fresh from Burrabazar</p>
+    <h2 class="ai-burrabazar-stock-window__heading-{{ ai_gen_id }}">See what’s arriving at JIVN</h2>
+    <p class="ai-burrabazar-stock-window__text-{{ ai_gen_id }}">Real wholesale stock, packs and lot updates from Mahabir Stores.</p>
+    <div class="ai-burrabazar-stock-window__video-{{ ai_gen_id }}">
+      <iframe
+        src="https://www.youtube.com/embed/qy9c2CGweDY?autoplay=1&mute=1&loop=1&playlist=qy9c2CGweDY&controls=1&playsinline=1&rel=0&modestbranding=1"
+        title="Fresh wholesale stock and lot updates from Mahabir Stores"
+        loading="lazy"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen
+      ></iframe>
+    </div>
+    <a class="ai-burrabazar-stock-window__link-{{ ai_gen_id }}" href="/pages/instagram">View all lot photos and updates →</a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Burrabazar Stock Window",
+  "settings": [
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    }
+  ],
+  "presets": [
+    {
+      "name": "Burrabazar Stock Window"
+    }
+  ],
+  "tag": null,
+  "class": "burrabazar-stock-window-block"
+}
+{% endschema %}

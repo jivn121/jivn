@@ -1,0 +1,44 @@
+{% doc %}
+  @prompt
+    Add a custom CSS block to the theme that allows injecting custom styles into the storefront. add this block .  @media (max-width: 749px) {
+      .jivn-hero h1 .jivn-hero__accent {
+        display: block;
+        margin-top: 2px;
+      }
+    }
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-custom-css-{{ ai_gen_id }} {
+    display: block;
+    width: 100%;
+  }
+
+  {{ block.settings.custom_css }}
+{% endstyle %}
+
+<div class="ai-custom-css-{{ ai_gen_id }}" {{ block.shopify_attributes }}></div>
+
+{% schema %}
+{
+  "name": "Custom CSS",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Custom styles"
+    },
+    {
+      "type": "html",
+      "id": "custom_css",
+      "label": "CSS code",
+      "default": "@media (max-width: 749px) {\n  .jivn-hero h1 .jivn-hero__accent {\n    display: block;\n    margin-top: 2px;\n  }\n}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom CSS"
+    }
+  ]
+}
+{% endschema %}

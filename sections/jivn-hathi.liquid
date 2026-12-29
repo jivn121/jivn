@@ -1,0 +1,21 @@
+{{ 'jivn-v6.css' | asset_url | stylesheet_tag }}
+{%- comment -%} Hathi Bhai welcoming pose (3D) — the fixed company image (Varun, 9 Nov 2026). {%- endcomment -%}
+<div class="jv6" id="jivn-hathi"><div class="page-width">
+  <h2>Hathi Bhai se poochho</h2>
+  <div class="jv6-hb">
+    <img src="https://cdn.shopify.com/s/files/1/0757/9235/1395/files/hathi-bhai-welcome-3d.jpg?v=1794210485&width=320" alt="Hathi Bhai, welcoming you" width="104" height="155" loading="lazy">
+    <p>Namaste! Main Hathi Bhai. WhatsApp par kuch bhi poochhiye &mdash; rate, order, hisaab ya video.</p>
+  </div>
+  <div class="jv6-chips">
+    <a href="{%- render 'jivn-wa-link', text: 'Aaj ka rate batao', tok: 'IN-HB-RATE' -%}" target="_blank" rel="noopener">Aaj ka rate</a>
+    <a href="{%- render 'jivn-wa-link', text: 'MOQ aur delivery ke baare mein batao', tok: 'IN-HB-MOQ' -%}" target="_blank" rel="noopener">MOQ aur delivery</a>
+    <a href="{%- render 'jivn-wa-link', text: 'Mera order kahan hai?', tok: 'IN-HB-ORDER' -%}" target="_blank" rel="noopener">Mera order kahan hai</a>
+    <a href="{%- render 'jivn-wa-link', text: 'hisaab', tok: 'IN-HB-HISAAB' -%}" target="_blank" rel="noopener">Hisaab</a>
+    <a href="{%- render 'jivn-wa-link', text: 'Mujhe is product ka video chahiye: ', tok: 'IN-HB-VIDEO' -%}" target="_blank" rel="noopener">Product ka video</a>
+    <a href="{%- render 'jivn-wa-link', text: 'Namaste JIVN, mujhe register karna hai.|Naam: |Dukaan: |Business: |Shehar aur PIN: |Kya chahiye: ', tok: 'IN-REGISTER' -%}" target="_blank" rel="noopener">Register karna hai</a>
+  </div>
+  <p class="jv6-small">Jawab JIVN ki approved jaankari se. Rate aur order hamari team confirm karti hai.</p>
+</div></div>
+{% schema %}
+{"name":"JIVN Hathi Bhai","settings":[],"presets":[{"name":"JIVN Hathi Bhai"}]}
+{% endschema %}

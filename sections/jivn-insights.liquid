@@ -1,0 +1,15 @@
+{{ 'jivn-v6.css' | asset_url | stylesheet_tag }}
+{%- assign jv_blog = section.settings.blog -%}
+{%- if jv_blog == blank -%}{%- assign jv_blog = blogs.news -%}{%- endif -%}
+<div class="jv6" id="jivn-insights"><div class="page-width">
+  <div class="jv6-head"><div><p class="jv6-eyebrow">Market ki Halchal</p><h2>Market Insights</h2></div><a class="jv6-more" href="{{ jv_blog.url }}">Sabhi &rarr;</a></div>
+  {%- for a in jv_blog.articles limit: section.settings.count -%}
+    <a class="jv6-mi-row" href="{{ a.url }}">
+      {%- if a.image -%}{{ a.image | image_url: width: 160, height: 160, crop: 'center' | image_tag: width: 76, height: 76, loading: 'lazy', alt: a.title }}{%- else -%}<span class="jv6-mi-ph"></span>{%- endif -%}
+      <span><span class="jv6-mi-meta"><span>{{ a.published_at | date: '%-d %b %Y' }}</span></span><b>{{ a.title }}</b></span>
+    </a>
+  {%- endfor -%}
+</div></div>
+{% schema %}
+{"name":"JIVN Market Insights","settings":[{"type":"blog","id":"blog","label":"Blog"},{"type":"range","id":"count","label":"Posts","min":2,"max":6,"step":1,"default":3}],"presets":[{"name":"JIVN Market Insights"}]}
+{% endschema %}

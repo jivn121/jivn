@@ -1,0 +1,45 @@
+<div class="jivn-cats page-width">
+  <style>
+    .jivn-cats { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 26px; padding: 6px 0 34px; }
+    .jivn-cat { text-align: center; width: 110px; text-decoration: none; }
+    .jivn-cat__circle { width: 62px; height: 62px; border-radius: 50%; background: #FDF1E7; border: 2px solid #E8650A; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; transition: transform 0.15s, box-shadow 0.15s; }
+    .jivn-cat:hover .jivn-cat__circle { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(232,101,10,0.25); }
+    .jivn-cat__circle svg { width: 34px; height: 34px; }
+    .jivn-cat__circle img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+    .jivn-cat__name { font-size: 1.25rem; font-weight: 700; color: #2C1A0E; }
+    @media (max-width: 600px) { .jivn-cats { gap: 4px 6px; padding-bottom: 22px; } .jivn-cat { width: 66px; } .jivn-cat__circle { width: 46px; height: 46px; } .jivn-cat__circle svg { width: 25px; height: 25px; } .jivn-cat__name { font-size: 0.95rem; } }
+  </style>
+    <a class="jivn-cat" href="/collections/spices">
+    <span class="jivn-cat__circle"><img src="https://cdn.shopify.com/s/files/1/0757/9235/1395/files/jivn-icon-spices-512.png?v=1787742161" alt="Spices" width="100" height="100"></span>
+    <span class="jivn-cat__name">Spices</span>
+  </a>
+  <a class="jivn-cat" href="/collections/dry-fruits">
+    <span class="jivn-cat__circle"><img src="https://cdn.shopify.com/s/files/1/0757/9235/1395/files/jivn-icon-dry-fruits-512.png?v=1787742135" alt="Dry Fruits" width="100" height="100"></span>
+    <span class="jivn-cat__name">Dry Fruits</span>
+  </a>
+  <a class="jivn-cat" href="/collections/puja-items">
+    <span class="jivn-cat__circle"><img src="https://cdn.shopify.com/s/files/1/0757/9235/1395/files/jivn-icon-puja-items-512.png?v=1787742151" alt="Puja Items" width="100" height="100"></span>
+    <span class="jivn-cat__name">Puja Items</span>
+  </a>
+  <a class="jivn-cat" href="/collections/wellness-products">
+    <span class="jivn-cat__circle"><img src="https://cdn.shopify.com/s/files/1/0757/9235/1395/files/jivn-icon-wellness-512.png?v=1787742175" alt="Wellness" width="100" height="100"></span>
+    <span class="jivn-cat__name">Wellness</span>
+  </a>
+  <a class="jivn-cat" href="/collections/horeca">
+    <span class="jivn-cat__circle"><img src="https://cdn.shopify.com/s/files/1/0757/9235/1395/files/jivn-icon-horeca-512.png?v=1787742143" alt="HoReCa" width="100" height="100"></span>
+    <span class="jivn-cat__name">HoReCa</span>
+  </a>
+  <a class="jivn-cat" href="/collections/sugar-sugar-products">
+    <span class="jivn-cat__circle"><img src="https://cdn.shopify.com/s/files/1/0757/9235/1395/files/jivn-icon-sugar-512.png?v=1787742169" alt="Sugar" width="100" height="100"></span>
+    <span class="jivn-cat__name">Sugar</span>
+  </a>
+
+</div>
+{% schema %}
+{
+  "name": "JIVN Category Icons",
+  "settings": [],
+  "presets": [{ "name": "JIVN Category Icons" }]
+}
+{% endschema %}

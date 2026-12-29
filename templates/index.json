@@ -1,0 +1,207 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "blocks_3QPbwU": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_72135dc_Fbe8rL": {
+          "type": "ai_gen_block_72135dc",
+          "settings": {
+            "custom_css": ".jivn-hero a:focus-visible{outline:3px solid #2c1a0e;outline-offset:4px}"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_72135dc_Fbe8rL"
+      ],
+      "name": "Custom CSS",
+      "settings": {}
+    },
+    "jivn_hero": {
+      "type": "jivn-hero",
+      "settings": {
+        "heading": "Ek WhatsApp message karo.",
+        "heading_accent": "Kal subah maal dukaan par.",
+        "sub": "Masale, dry fruits, dhuna, puja aur HoReCa ka thok maal. Aaj ka rate WhatsApp par.",
+        "wa_label": "WhatsApp Order",
+        "wa_link": "",
+        "prod_label": "Products Dekho",
+        "prod_link": "shopify://collections/all",
+        "trust": "1,150+ vyapari|GST / FSSAI bill|24–48 ghante dispatch|12 states"
+      }
+    },
+    "jivn_who": {
+      "type": "jivn-who",
+      "settings": {
+        "heading": "Aap kaun hain?"
+      }
+    },
+    "jivn_cats": {
+      "type": "jivn-category-icons",
+      "settings": {}
+    },
+    "teji_mandi": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "teji-mandi-is-hafte",
+        "products_to_show": 6,
+        "title": "Teji Mandi is hafte",
+        "heading_size": "h2",
+        "description": "<p>Market-linked rate · final quote on enquiry.</p>",
+        "show_description": true,
+        "description_style": "body",
+        "columns_desktop": 5,
+        "enable_desktop_slider": false,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "bulk",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 24,
+        "padding_bottom": 28
+      }
+    },
+    "jivn_order": {
+      "type": "jivn-order-steps",
+      "settings": {}
+    },
+    "jivn_hathi": {
+      "type": "jivn-hathi",
+      "settings": {}
+    },
+    "jivn_sathi": {
+      "type": "jivn-sathi-band",
+      "settings": {}
+    },
+    "jivn_community": {
+      "type": "jivn-community",
+      "settings": {
+        "heading": "Vyapari Community se judiye",
+        "text": "Naye stock ki photo-video sabse pehle.",
+        "link": "https://chat.whatsapp.com/KkC5PdItkDuJLO2XEXwKrt"
+      }
+    },
+    "jivn_live": {
+      "type": "jivn-live",
+      "blocks": {
+        "v1": {
+          "type": "video",
+          "settings": {
+            "video_id": "4AS4kwMsLy0",
+            "title": "Green Cardamom (Choti Elaichi) Size 7 · Fresh Stock"
+          }
+        },
+        "v2": {
+          "type": "video",
+          "settings": {
+            "video_id": "jtw_ildzDt0",
+            "title": "Real vs Fake Dhuna: farak pehchaaniye"
+          }
+        },
+        "v3": {
+          "type": "video",
+          "settings": {
+            "video_id": "iPmQ9mspwU8",
+            "title": "Black Pepper (Kali Mirch) Bold · 30 kg loose bag"
+          }
+        },
+        "v4": {
+          "type": "video",
+          "settings": {
+            "video_id": "JNc0CVGt50s",
+            "title": "Clove (Laung) Indonesian Lalpari · 10 kg carton"
+          }
+        },
+        "v5": {
+          "type": "video",
+          "settings": {
+            "video_id": "oJRpkoYicVQ",
+            "title": "Kasuri Methi · 15 kg bulk bag"
+          }
+        },
+        "v6": {
+          "type": "video",
+          "settings": {
+            "video_id": "dPAmijMPDek",
+            "title": "Morton Schezwan Sauce · 1 kg pouch"
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6"
+      ],
+      "settings": {}
+    },
+    "jivn_testimonials": {
+      "type": "jivn-testimonials",
+      "settings": {
+        "title": "Buyers ki raay",
+        "badge": "529+ reviews IndiaMART par"
+      }
+    },
+    "jivn_setu": {
+      "type": "jivn-setu-band",
+      "settings": {}
+    },
+    "jivn_insights": {
+      "type": "jivn-insights",
+      "settings": {
+        "blog": "news",
+        "count": 3
+      }
+    },
+    "178384163890c3da2a": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_72135dc_xnyxcz": {
+          "type": "ai_gen_block_72135dc",
+          "settings": {
+            "custom_css": "@media (max-width: 749px) {\n  .jivn-hero h1 .jivn-hero__accent {\n    display: block;\n    margin-top: 2px;\n  }\n}"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_72135dc_xnyxcz"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "blocks_3QPbwU",
+    "jivn_hero",
+    "jivn_who",
+    "jivn_cats",
+    "teji_mandi",
+    "jivn_order",
+    "jivn_hathi",
+    "jivn_sathi",
+    "jivn_community",
+    "jivn_live",
+    "jivn_testimonials",
+    "jivn_setu",
+    "jivn_insights",
+    "178384163890c3da2a"
+  ]
+}

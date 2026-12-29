@@ -1,0 +1,16 @@
+{{ 'jivn-v6.css' | asset_url | stylesheet_tag }}
+<style>
+  [id$='__teji_mandi'] h2.title::before { content: 'Spot light main'; display: block; font-size: 1.15rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #6B5A4E; margin-bottom: 4px; font-family: var(--font-body-family); }
+</style>
+<div class="jv6" id="jivn-who"><div class="page-width">
+  <h2>{{ section.settings.heading }}</h2>
+  <div class="jv6-who">
+    <a class="jv6-w1" href="/collections/all"><span class="jv6-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l4-6 4 6"/></svg></span><b>Maal kharidna hai</b><small>Thok rate, Enquiry Basket</small></a>
+    <a class="jv6-w2" href="#jivn-sathi"><span class="jv6-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.6c1.8.8 3 2.6 3.5 5.4"/></svg></span><b>Sathi banna hai</b><small>Apne shehar mein JIVN ke saath kamaiye</small></a>
+    <a class="jv6-w3" href="#jivn-setu"><span class="jv6-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 20V10l5 3V10l5 3V6h8v14H3z"/></svg></span><b>Supplier hoon</b><small>Apna maal East India tak &mdash; JIVN Setu</small></a>
+    <a class="jv6-w4" href="https://jivn.live" target="_blank" rel="noopener"><span class="jv6-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><b>Maal ka video dekhna hai</b><small>Sabhi videos ek jagah &mdash; JIVN Live</small></a>
+  </div>
+</div></div>
+{% schema %}
+{"name":"JIVN Aap kaun hain","settings":[{"type":"text","id":"heading","label":"Heading","default":"Aap kaun hain?"}],"presets":[{"name":"JIVN Aap kaun hain"}]}
+{% endschema %}

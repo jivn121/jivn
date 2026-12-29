@@ -1,0 +1,58 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "jivn_store_info": {
+          "type": "text",
+          "settings": {
+            "heading": "Mahabir Stores",
+            "subtext": "<p>25 Maharshi Debendra Road, Posta Bazaar, Kolkata 700007. GSTIN: 19AXDPM5259M3ZS.<br/>Since 1978 · GST/FSSAI-compliant billing<br/>WhatsApp: <a href=\"https://wa.me/916289484269\">+91 62894 84269</a> · <a href=\"mailto:sales@jivn.in\">sales@jivn.in</a></p>"
+          }
+        },
+        "jivn_programmes": {
+          "type": "text",
+          "settings": {
+            "heading": "JIVN Programmes",
+            "subtext": "<p><a href=\"https://jivnsathi.in\">JIVN Sathi · jivnsathi.in</a><br/><a href=\"https://jivnsetu.in\">JIVN Setu · jivnsetu.in</a><br/><a href=\"https://jivn.live\">JIVN Live · jivn.live</a><br/><a href=\"https://jivn.me\">Team / Sathi Login · jivn.me (Hathi Bhai App)</a></p>"
+          }
+        },
+        "jivn_company": {
+          "type": "link_list",
+          "settings": { "heading": "Company", "menu": "jivn-footer-company" }
+        },
+        "jivn_account": {
+          "type": "link_list",
+          "settings": { "heading": "Aapka Account", "menu": "jivn-aapka-account" }
+        }
+      },
+      "block_order": ["jivn_store_info", "jivn_programmes", "jivn_company", "jivn_account"],
+      "settings": {
+        "color_scheme": "scheme-4",
+        "newsletter_enable": true,
+        "newsletter_heading": "Subscribe to our emails",
+        "enable_follow_on_shop": true,
+        "show_social": true,
+        "enable_country_selector": false,
+        "enable_language_selector": true,
+        "payment_enable": false,
+        "show_policy": true,
+        "margin_top": 0,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": ["footer"]
+}

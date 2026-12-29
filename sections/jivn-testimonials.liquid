@@ -1,0 +1,39 @@
+{% comment %}JIVN Testimonials — curated IndiaMART reviews (v6: 529+ reviews, swipe on phones){% endcomment %}
+{{ 'jivn-v6.css' | asset_url | stylesheet_tag }}
+<div class="jivn-testimonials" id="jivn-testimonials-{{ section.id }}">
+  <div class="page-width">
+    <div class="jivn-t__header">
+      <h2 class="jivn-t__title">{{ section.settings.title }}</h2>
+      <div class="jivn-t__badge"><span class="jivn-t__badge-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="jivn-t__badge-text">{{ section.settings.badge }}</span></div>
+    </div>
+    <div class="jivn-t__grid">
+      <div class="jivn-t__card"><div class="jivn-t__card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="jivn-t__quote">&ldquo;Their response is very quick and their behaviour is excellent.&rdquo;</p><div class="jivn-t__author"><strong>Nanda</strong><span>Kolkata, West Bengal &middot; W320 Cashew Nuts</span></div></div>
+      <div class="jivn-t__card"><div class="jivn-t__card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="jivn-t__quote">&ldquo;Good price. Immediate delivery. Very happy with the order.&rdquo;</p><div class="jivn-t__author"><strong>Abhay Roy</strong><span>Kolkata, West Bengal &middot; Dates</span></div></div>
+      <div class="jivn-t__card"><div class="jivn-t__card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="jivn-t__quote">&ldquo;Best rates and good quality. Will definitely order again.&rdquo;</p><div class="jivn-t__author"><strong>Koushik Kakoli</strong><span>Asansol, West Bengal &middot; Dried Nuts</span></div></div>
+      <div class="jivn-t__card"><div class="jivn-t__card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="jivn-t__quote">&ldquo;Good range, good price. Highly recommended for bulk buyers.&rdquo;</p><div class="jivn-t__author"><strong>Archana Agarwal</strong><span>Kolkata, West Bengal &middot; Cashew Nuts</span></div></div>
+      <div class="jivn-t__card"><div class="jivn-t__card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="jivn-t__quote">&ldquo;Very polite and professional team. Quick to respond.&rdquo;</p><div class="jivn-t__author"><strong>Shiban</strong><span>Kolkata, West Bengal &middot; Green Cardamom</span></div></div>
+      <div class="jivn-t__card"><div class="jivn-t__card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="jivn-t__quote">&ldquo;Awesome quality. A great seller for wholesale spice needs.&rdquo;</p><div class="jivn-t__author"><strong>Om Prakash Patel</strong><span>Kolkata, West Bengal &middot; Badi Elaichi</span></div></div>
+    </div>
+    <div class="jivn-t__footer"><a href="/pages/why-jivn" class="jivn-t__link">Why wholesale buyers choose JIVN &rarr;</a></div>
+  </div>
+</div>
+<style>
+  .jivn-testimonials { background: #FFFFFF; padding: 32px 0; border-top: 8px solid #F3F1EF; }
+  .jivn-t__header { text-align: center; margin-bottom: 20px; }
+  .jivn-t__title { font-size: 2.2rem; font-weight: 700; color: #2C1A0E; margin: 0 0 10px; }
+  .jivn-t__badge { display: inline-flex; align-items: center; gap: 10px; background: #FFF4EE; border: 1px solid rgba(232,101,10,0.2); border-radius: 40px; padding: 8px 18px; font-size: 1.4rem; color: #2C1A0E; }
+  .jivn-t__badge-stars, .jivn-t__card-stars { color: #E8650A; letter-spacing: 2px; }
+  .jivn-t__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+  .jivn-t__card { background: #F3F1EF; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .jivn-t__quote { font-size: 1.45rem; color: #2C1A0E; line-height: 1.5; margin: 0; flex: 1; }
+  .jivn-t__author { display: flex; flex-direction: column; gap: 2px; }
+  .jivn-t__author strong { font-size: 1.35rem; color: #2C1A0E; }
+  .jivn-t__author span { font-size: 1.2rem; color: #6B5A4E; }
+  .jivn-t__footer { text-align: center; }
+  .jivn-t__link { font-size: 1.4rem; font-weight: 700; color: #9B3D00; text-decoration: none; }
+  @media (max-width: 989px) { .jivn-t__grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 599px) { .jivn-t__badge { flex-direction: column; gap: 2px; } }
+</style>
+{% schema %}
+{"name":"JIVN Testimonials","settings":[{"type":"text","id":"title","label":"Title","default":"Buyers ki raay"},{"type":"text","id":"badge","label":"Badge (update the count as it grows)","default":"529+ reviews IndiaMART par"}],"presets":[{"name":"JIVN Testimonials"}]}
+{% endschema %}

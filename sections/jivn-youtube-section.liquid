@@ -1,0 +1,72 @@
+<div class="jivn-youtube-section page-width">
+  <style>
+    .jivn-youtube-section {
+      padding: 48px 0;
+      text-align: center;
+      border-top: 1px solid rgba(var(--color-foreground), 0.1);
+    }
+    .jivn-yt-heading { margin-bottom: 8px; }
+    .jivn-yt-subtext {
+      color: rgba(var(--color-foreground), 0.65);
+      margin-bottom: 28px;
+      font-size: 1.4rem;
+    }
+    .jivn-youtube-placeholder {
+      background: rgba(var(--color-foreground), 0.03);
+      border: 2px dashed #D4820A;
+      border-radius: 12px;
+      padding: 48px 24px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .jivn-youtube-placeholder .yt-icon {
+      font-size: 52px;
+      display: block;
+      margin-bottom: 14px;
+    }
+    .jivn-youtube-placeholder p {
+      margin: 0 0 14px;
+      font-size: 1.4rem;
+      color: rgba(var(--color-foreground), 0.75);
+    }
+    .jivn-youtube-placeholder p strong {
+      font-size: 1.6rem;
+      color: rgb(var(--color-foreground));
+    }
+    .jivn-yt-subscribe-btn {
+      display: inline-block;
+      background: #FF0000;
+      color: #fff !important;
+      padding: 13px 28px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 1.4rem;
+      text-decoration: none !important;
+      letter-spacing: 0.05em;
+      transition: background 0.2s;
+    }
+    .jivn-yt-subscribe-btn:hover { background: #CC0000; }
+  </style>
+
+  <h2 class="h2 jivn-yt-heading">Watch Our Products in Action</h2>
+  <p class="jivn-yt-subtext">Unboxing videos, product showcases &amp; quality walkthroughs — coming soon on our YouTube channel.</p>
+
+  <div class="jivn-youtube-placeholder">
+    <span class="yt-icon">&#9654;&#65039;</span>
+    <p><strong>JIVN_IN on YouTube</strong></p>
+    <p>Our channel is launching with unboxing videos for dry fruits, spices, puja items, HoReCa ingredients and more.<br>Subscribe to be the first to know when we go live.</p>
+    <a href="https://www.youtube.com/@JIVN_IN" target="_blank" rel="noopener" class="jivn-yt-subscribe-btn">
+      &#9654; Subscribe to JIVN_IN
+    </a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "JIVN YouTube",
+  "tag": "section",
+  "class": "section",
+  "settings": [],
+  "presets": [{ "name": "JIVN YouTube Section" }]
+}
+{% endschema %}

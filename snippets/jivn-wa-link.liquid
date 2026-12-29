@@ -1,0 +1,10 @@
+{%- comment -%} JIVN v6: one WhatsApp link to +91 62894 84269 with Source/Token lines for Hathi Bhai. Use | in text for a new line. {%- endcomment -%}
+{%- liquid
+  assign jv_tok = tok | default: 'IN-GENERAL'
+  assign jv_src = src | default: 'jivn.in'
+-%}
+{%- capture jv_nl %}
+{% endcapture -%}
+{%- capture jv_msg -%}{{ text | replace: '|', jv_nl }}{{ jv_nl }}{{ jv_nl }}Source: {{ jv_src }}{{ jv_nl }}Token: {{ jv_tok }}{%- endcapture -%}
+{%- assign jv_enc = jv_msg | url_encode | replace: '+', '%20' -%}
+{%- echo 'https://wa.me/916289484269?text=' | append: jv_enc -%}

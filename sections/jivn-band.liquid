@@ -1,0 +1,39 @@
+<div class="page-width" style="padding-top: 10px; padding-bottom: 40px;">
+  <style>
+    .jivn-band { background: #075E54; border-radius: 10px; padding: 26px 32px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .jivn-band__cell { color: #fff; flex: 1; }
+    .jivn-band__cell h3 { font-size: 1.9rem; margin: 0 0 5px; color: #fff; }
+    .jivn-band__cell p { font-size: 1.3rem; opacity: 0.85; margin: 0 0 12px; }
+    .jivn-band__btn { display: inline-block; background: #fff; color: #075E54; font-size: 1.35rem; font-weight: 700; padding: 10px 22px; border-radius: 6px; text-decoration: none; }
+    .jivn-band__btn:hover { background: #f0ebe2; }
+    .jivn-band__divider { width: 1px; align-self: stretch; background: rgba(255,255,255,0.3); }
+    @media (max-width: 749px) { .jivn-band { flex-direction: column; align-items: stretch; text-align: left; padding: 20px; } .jivn-band__divider { width: auto; height: 1px; } }
+  </style>
+  <div class="jivn-band">
+    <div class="jivn-band__cell">
+      <h3>{{ section.settings.bhaav_heading }}</h3>
+      <p>{{ section.settings.bhaav_text }}</p>
+      <a class="jivn-band__btn" href="{{ section.settings.bhaav_link }}" target="_blank" rel="noopener">Join Karo</a>
+    </div>
+    <div class="jivn-band__divider"></div>
+    <div class="jivn-band__cell">
+      <h3>{{ section.settings.comm_heading }}</h3>
+      <p>{{ section.settings.comm_text }}</p>
+      <a class="jivn-band__btn" href="{{ section.settings.comm_link }}" target="_blank" rel="noopener">Join Karo</a>
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "JIVN Bhaav Band",
+  "settings": [
+    { "type": "text", "id": "bhaav_heading", "label": "Left heading", "default": "Daily Bhaav — WhatsApp par" },
+    { "type": "text", "id": "bhaav_text", "label": "Left text", "default": "Roz subah 9 baje. Seedha aapke phone par." },
+    { "type": "url", "id": "bhaav_link", "label": "Left button link (WhatsApp Channel invite)" },
+    { "type": "text", "id": "comm_heading", "label": "Right heading", "default": "Join Vyapari Community" },
+    { "type": "text", "id": "comm_text", "label": "Right text", "default": "850+ vyapari. Naye stock ki photo-video sabse pehle." },
+    { "type": "url", "id": "comm_link", "label": "Right button link (WhatsApp community invite)" }
+  ],
+  "presets": [{ "name": "JIVN Bhaav Band" }]
+}
+{% endschema %}

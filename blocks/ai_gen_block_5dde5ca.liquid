@@ -1,0 +1,440 @@
+{% doc %}
+  @prompt
+    Compact horizontal YouTube video strip for the JIVN video archive. Use only in unpublished theme 157859250339. Do not modify the live theme.
+{% enddoc %}
+
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .jivn-video-strip-{{ ai_gen_id }} {
+    width: min(100%, {{ block.settings.desktop_width_percent }}%);
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 24px 16px;
+    box-sizing: border-box;
+    overflow: hidden;
+    color: #2c1a0e;
+    font-family: {{ settings.type_body_font.family }}, sans-serif;
+  }
+
+  .jivn-video-strip-{{ ai_gen_id }}__heading {
+    margin: 0 0 6px;
+    color: #2c1a0e;
+    font-family: {{ settings.type_header_font.family }}, sans-serif;
+    font-size: clamp(20px, 3vw, 28px);
+    line-height: 1.2;
+  }
+
+  .jivn-video-strip-{{ ai_gen_id }}__intro {
+    margin: 0 0 16px;
+    color: #5c4637;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .jivn-video-strip-{{ ai_gen_id }}__row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .jivn-video-strip-{{ ai_gen_id }}__viewport {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .jivn-video-strip-{{ ai_gen_id }}__track {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 14px;
+    width: max-content;
+    min-width: 100%;
+    padding: 2px 2px 8px;
+  }
+
+  .jivn-video-strip-{{ ai_gen_id }}__card {
+    flex: 0 0 200px;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .jivn-video-strip-{{ ai_gen_id }}__link {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    background: #0f0f0f;
+    border-radius: 6px;
+    text-decoration: none;
+  }
+
+  .jivn-video-strip-{{ ai_gen_id }}__thumbnail {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: #0f0f0f;
+  }
+
+  .jivn-video-strip-{{ ai_gen_id }}__play {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    display: grid;
+    width: 28px;
+    height: 22px;
+    place-items: center;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.72);
+    border-radius: 4px;
+    font-size: 12px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .jivn-video-strip-{{ ai_gen_id }}__arrow {
+    flex: 0 0 auto;
+    display: grid;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    place-items: center;
+    color: #2c1a0e;
+    background: #f3eee9;
+    border: 1px solid rgba(44, 26, 14, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .jivn-video-strip-{{ ai_gen_id }}__arrow:hover {
+    color: #fff;
+    background: #b84d05;
+  }
+
+  .jivn-video-strip-{{ ai_gen_id }}__link:focus-visible,
+  .jivn-video-strip-{{ ai_gen_id }}__arrow:focus-visible,
+  .jivn-video-strip-{{ ai_gen_id }}__all-link:focus-visible {
+    outline: 3px solid #e8650a;
+    outline-offset: 3px;
+  }
+
+  .jivn-video-strip-{{ ai_gen_id }}__screen-reader-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .jivn-video-strip-{{ ai_gen_id }}__footer {
+    margin-top: 16px;
+    text-align: center;
+  }
+
+  .jivn-video-strip-{{ ai_gen_id }}__all-link {
+    color: #9d4000;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .jivn-video-strip-{{ ai_gen_id }} {
+      padding: 20px 12px;
+    }
+
+    .jivn-video-strip-{{ ai_gen_id }}__card {
+      flex-basis: 165px;
+    }
+
+    .jivn-video-strip-{{ ai_gen_id }}__track {
+      gap: 12px;
+    }
+
+    .jivn-video-strip-{{ ai_gen_id }}__arrow {
+      width: 28px;
+      height: 28px;
+      font-size: 18px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .jivn-video-strip-{{ ai_gen_id }}__viewport {
+      scroll-behavior: auto;
+    }
+  }
+{% endstyle %}
+
+<div
+  id="jivn-video-strip-{{ ai_gen_id }}"
+  class="jivn-video-strip-{{ ai_gen_id }}"
+  {{ block.shopify_attributes }}
+>
+  <h2 class="jivn-video-strip-{{ ai_gen_id }}__heading">
+    Fresh from Burrabazar
+  </h2>
+
+  <p class="jivn-video-strip-{{ ai_gen_id }}__intro">
+    Product videos and fresh-stock updates from JIVN.
+  </p>
+
+  <div class="jivn-video-strip-{{ ai_gen_id }}__row">
+    <button
+      class="jivn-video-strip-{{ ai_gen_id }}__arrow"
+      type="button"
+      data-video-previous
+      aria-label="Previous video"
+    >
+      ‹
+    </button>
+
+    <div
+      class="jivn-video-strip-{{ ai_gen_id }}__viewport"
+      data-video-viewport
+      tabindex="0"
+      role="region"
+      aria-label="JIVN video strip"
+    >
+      <div class="jivn-video-strip-{{ ai_gen_id }}__track">
+        {% assign video_ids = '4AS4kwMsLy0~SqI06weVp4s~53bx2_amh6E~iPmQ9mspwU8~DP9JnSs00jw~qy9c2CGweDY~KF12E7dsLL4~JNc0CVGt50s~oJRpkoYicVQ~fpkA6V8V4gg' | split: '~' %}
+        {% assign video_titles = 'Green Cardamom (Choti Elaichi) Size 7 | Fruity Green · Fresh Stock | Wholesale – JIVN~Lion Brand Camphor Tablets | 500 gm Pouch · 30 Kg Bag | Pooja Kapoor Wholesale – JIVN~White Pepper (Safed Mirch) Bold | 30 Kg Loose Bag | Wholesale for HoReCa – JIVN~Black Pepper (Kali Mirch) Bold | 30 Kg Loose Bag | Wholesale Whole Pepper – JIVN~Bhimseni Camphor (Natural Kapoor) 1 Kg Pouch | White Crystal Flakes | Wholesale – JIVN~Premium Dhuna / Damar Batu Wholesale | 15 KG Loose Carton | Made in Thailand – JIVN~Premium Dhuna (Damar Batu) Big Pencil Wholesale Price | JIVN Mahabir Stores~Wholesale Clove (Laung) Unboxing | Indonesian Lalpari 10 Kg Carton | JIVN Burrabazar Kolkata~Premium Kasuri Methi 15 KG Bulk Bag | Wholesale Loose Price & Quality Review | JIVN Kolkata~Thailand Dhuna Premium 50 Kg Jute Bag | Wholesale Price & Quality Review | JIVN Kolkata' | split: '~' %}
+
+        {% for video_id in video_ids %}
+          {% assign video_title = video_titles[forloop.index0] %}
+          {% assign video_url = 'https://www.youtube.com/watch?v=' | append: video_id %}
+
+          <article
+            class="jivn-video-strip-{{ ai_gen_id }}__card"
+            data-video-card
+          >
+            <a
+              class="jivn-video-strip-{{ ai_gen_id }}__link"
+              href="{{ video_url }}"
+              title="{{ video_title | escape }}"
+              aria-label="Watch {{ video_title | escape }}"
+            >
+              <img
+                class="jivn-video-strip-{{ ai_gen_id }}__thumbnail"
+                src="https://i.ytimg.com/vi/{{ video_id }}/hq720.jpg"
+                alt="Thumbnail for {{ video_title | escape }}"
+                loading="lazy"
+                width="480"
+                height="270"
+              >
+
+              <span class="jivn-video-strip-{{ ai_gen_id }}__play" aria-hidden="true">
+                ▶
+              </span>
+
+              <span class="jivn-video-strip-{{ ai_gen_id }}__screen-reader-title">
+                {{ video_title }}
+              </span>
+            </a>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+
+    <button
+      class="jivn-video-strip-{{ ai_gen_id }}__arrow"
+      type="button"
+      data-video-next
+      aria-label="Next video"
+    >
+      ›
+    </button>
+  </div>
+
+  <div class="jivn-video-strip-{{ ai_gen_id }}__footer">
+    <a
+      class="jivn-video-strip-{{ ai_gen_id }}__all-link"
+      href="/pages/instagram"
+    >
+      View all JIVN videos →
+    </a>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('jivn-video-strip-{{ ai_gen_id }}');
+    if (!root) return;
+
+    var viewport = root.querySelector('[data-video-viewport]');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('[data-video-card]'));
+    var previousButton = root.querySelector('[data-video-previous]');
+    var nextButton = root.querySelector('[data-video-next]');
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    if (!viewport || !cards.length || !previousButton || !nextButton) return;
+
+    var currentIndex = 0;
+    var timer = null;
+    var resumeTimer = null;
+    var programmaticScroll = false;
+    var hovering = false;
+    var focusing = false;
+    var touching = false;
+    var manuallyPaused = false;
+
+    function clearAutoAdvance() {
+      if (timer) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    function canAutoAdvance() {
+      return !reducedMotion.matches &&
+        !hovering &&
+        !focusing &&
+        !touching &&
+        !manuallyPaused;
+    }
+
+    function scrollToCard(index) {
+      var card = cards[index];
+      if (!card) return;
+
+      programmaticScroll = true;
+      viewport.scrollTo({
+        left: card.offsetLeft,
+        behavior: reducedMotion.matches ? 'auto' : 'smooth'
+      });
+
+      window.setTimeout(function () {
+        programmaticScroll = false;
+      }, 700);
+    }
+
+    function startAutoAdvance() {
+      clearAutoAdvance();
+      if (!canAutoAdvance()) return;
+
+      timer = window.setInterval(function () {
+        if (!canAutoAdvance()) return;
+        currentIndex = (currentIndex + 1) % cards.length;
+        scrollToCard(currentIndex);
+      }, 5000);
+    }
+
+    function pauseTemporarily() {
+      manuallyPaused = true;
+      clearAutoAdvance();
+
+      if (resumeTimer) {
+        window.clearTimeout(resumeTimer);
+      }
+
+      resumeTimer = window.setTimeout(function () {
+        manuallyPaused = false;
+        startAutoAdvance();
+      }, 5000);
+    }
+
+    previousButton.addEventListener('click', function () {
+      currentIndex = (currentIndex - 1 + cards.length) % cards.length;
+      scrollToCard(currentIndex);
+      pauseTemporarily();
+    });
+
+    nextButton.addEventListener('click', function () {
+      currentIndex = (currentIndex + 1) % cards.length;
+      scrollToCard(currentIndex);
+      pauseTemporarily();
+    });
+
+    root.addEventListener('mouseenter', function () {
+      hovering = true;
+      clearAutoAdvance();
+    });
+
+    root.addEventListener('mouseleave', function () {
+      hovering = false;
+      startAutoAdvance();
+    });
+
+    root.addEventListener('focusin', function () {
+      focusing = true;
+      clearAutoAdvance();
+    });
+
+    root.addEventListener('focusout', function () {
+      window.setTimeout(function () {
+        focusing = root.contains(document.activeElement);
+        if (!focusing) startAutoAdvance();
+      }, 0);
+    });
+
+    viewport.addEventListener('touchstart', function () {
+      touching = true;
+      clearAutoAdvance();
+    }, { passive: true });
+
+    viewport.addEventListener('touchend', function () {
+      touching = false;
+      pauseTemporarily();
+    }, { passive: true });
+
+    viewport.addEventListener('scroll', function () {
+      if (!programmaticScroll) pauseTemporarily();
+    }, { passive: true });
+
+    var motionChangeHandler = function () {
+      if (reducedMotion.matches) {
+        clearAutoAdvance();
+      } else {
+        startAutoAdvance();
+      }
+    };
+
+    if (reducedMotion.addEventListener) {
+      reducedMotion.addEventListener('change', motionChangeHandler);
+    } else if (reducedMotion.addListener) {
+      reducedMotion.addListener(motionChangeHandler);
+    }
+
+    startAutoAdvance();
+  }());
+</script>
+
+{% schema %}
+{
+  "name": "JIVN video archive",
+  "settings": [
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    }
+  ],
+  "presets": [
+    {
+      "name": "JIVN video archive"
+    }
+  ],
+  "tag": null,
+  "class": "jivn-video-archive-block"
+}
+{% endschema %}

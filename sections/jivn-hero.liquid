@@ -1,0 +1,41 @@
+{{ 'jivn-v6.css' | asset_url | stylesheet_tag }}
+<div class="jivn-hero">
+  <p class="jivn-hero__eyebrow">Wholesale market desk &middot; Posta Bazaar, Kolkata</p>
+  <style>
+    .jivn-hero { text-align: center; padding: 30px 16px 26px; background: #fff; }
+    .jivn-hero h1 { font-size: clamp(2.6rem, 4.5vw, 3.6rem); margin: 0 0 12px; color: #2C1A0E; line-height: 1.2; }
+    .jivn-hero h1 .jivn-hero__accent { color: #E8650A; }
+    .jivn-hero__eyebrow { margin: 0 0 10px; color: #075E54; font-size: 1.2rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .jivn-hero__sub { max-width: 760px; margin: 0 auto 20px; color: #2C1A0E; font-size: 1.5rem; line-height: 1.55; }
+    .jivn-hero__btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .jivn-hero__btn { display: inline-flex; align-items: center; justify-content: center; min-width: 250px; min-height: 50px; padding: 0 20px; border-radius: 10px; font-weight: 700; font-size: 1.6rem; text-decoration: none; letter-spacing: 0.03em; }
+    .jivn-hero__btn--wa { background: #075E54; color: #fff; }
+    .jivn-hero__btn--prod { background: #fff; color: #2C1A0E; border: 1.5px solid #2C1A0E; }
+    .jivn-hero a:focus-visible { outline: 3px solid #2C1A0E; outline-offset: 4px; }
+    @media (max-width: 600px) { .jivn-hero__btn { width: 100%; } .jivn-hero__sub { font-size: 1.45rem; } }
+  </style>
+  <h1>{{ section.settings.heading }} <span class="jivn-hero__accent">{{ section.settings.heading_accent }}</span></h1>
+  <p class="jivn-hero__sub">{{ section.settings.sub }}</p>
+  <div class="jivn-hero__btns">
+    <a class="jivn-hero__btn jivn-hero__btn--wa" href="{%- render 'jivn-wa-link', text: 'Namaste JIVN, mujhe maal order karna hai.', tok: 'IN-KRETA-HERO' -%}" target="_blank" rel="noopener">{{ section.settings.wa_label }}</a>
+    <a class="jivn-hero__btn jivn-hero__btn--prod" href="{{ section.settings.prod_link | default: '/collections/all' }}">{{ section.settings.prod_label }}</a>
+  </div>
+  {%- assign jv_trust = section.settings.trust | split: '|' -%}
+  {%- if jv_trust.size > 0 -%}<ul class="jivn-hero__trust">{%- for t in jv_trust -%}<li>{{ t | strip }}</li>{%- endfor -%}</ul>{%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "JIVN Hero",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Ek WhatsApp message karo." },
+    { "type": "text", "id": "heading_accent", "label": "Heading accent (saffron)", "default": "Kal subah maal dukaan par." },
+    { "type": "text", "id": "sub", "label": "Line under heading", "default": "Masale, dry fruits, dhuna, puja aur HoReCa ka thok maal. Aaj ka rate WhatsApp par." },
+    { "type": "text", "id": "wa_label", "label": "WhatsApp button label", "default": "WhatsApp Order" },
+    { "type": "url", "id": "wa_link", "label": "(not used: WhatsApp link is built with the source token)" },
+    { "type": "text", "id": "prod_label", "label": "Products button label", "default": "Products Dekho" },
+    { "type": "url", "id": "prod_link", "label": "Products button link" },
+    { "type": "text", "id": "trust", "label": "Trust chips (separate with |). Buyer count: change here as it grows", "default": "1,150+ vyapari|GST / FSSAI bill|24–48 ghante dispatch|12 states" }
+  ],
+  "presets": [{ "name": "JIVN Hero" }]
+}
+{% endschema %}

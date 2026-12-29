@@ -1,0 +1,163 @@
+{% doc %}
+  @prompt
+    In unpublished Shopify theme ID 157859250339, create one new compact product gallery section on the page template assigned to /pages/instagram, Shopify page gid://shopify/Page/124164833443. Place it immediately below the existing page heading and introductory text, without deleting or editing the existing page content or global page body. Do not modify, publish, replace, or change live theme ID 157288038563. Use the existing Shopify collection with handle best-sellers, gid://shopify/Collection/335850832035, and display exactly 6 products. Show product thumbnails and product titles below each thumbnail. Make both thumbnail and title clickable to each product’s own Shopify product page. Use 3 columns on desktop and 2 columns on mobile, preserving the existing JIVN product-card styling. Keep the existing page title and introduction. Add this heading above the grid: “Current wholesale lots from Burrabazar”. Add this supporting line below the heading: “Browse current JIVN products and click any thumbnail for pack, grade, and enquiry details.” Add this WhatsApp CTA below the product grid: “Ask today’s wholesale rate on WhatsApp →”, linking exactly to https://wa.me/916289484269. Do not change product data, navigation, or create a new global collection. Keep the section mobile responsive and prevent horizontal overflow. Queue it only in the duplicate theme for review, save only there, and do not publish.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+{% assign wholesale_collection = collections['best-sellers'] %}
+
+{% style %}
+  .ai-wholesale-gallery-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 24px 0 8px;
+    color: #2c1a0e;
+    overflow: hidden;
+  }
+
+  .ai-wholesale-gallery__heading-{{ ai_gen_id }} {
+    margin: 0 0 8px;
+    color: #2c1a0e;
+    font-family: var(--font-heading-family, sans-serif);
+    font-size: 28px;
+    line-height: 1.2;
+    text-align: left;
+  }
+
+  .ai-wholesale-gallery__intro-{{ ai_gen_id }} {
+    margin: 0 0 20px;
+    color: #2c1a0e;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .ai-wholesale-gallery__grid-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+  }
+
+  .ai-wholesale-gallery__card-{{ ai_gen_id }} {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #2c1a0e;
+  }
+
+  .ai-wholesale-gallery__image-link-{{ ai_gen_id }} {
+    display: block;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #f0f0f0;
+  }
+
+  .ai-wholesale-gallery__image-link-{{ ai_gen_id }} img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .ai-wholesale-gallery__title-{{ ai_gen_id }} {
+    display: block;
+    padding: 10px 2px 2px;
+    color: #2c1a0e;
+    font-size: 15px;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+
+  .ai-wholesale-gallery__title-{{ ai_gen_id }}:hover,
+  .ai-wholesale-gallery__title-{{ ai_gen_id }}:focus-visible {
+    color: #a33f00;
+    text-decoration: underline;
+  }
+
+  .ai-wholesale-gallery__cta-{{ ai_gen_id }} {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    margin-top: 24px;
+    padding: 12px 18px;
+    border-radius: 6px;
+    background: #e8650a;
+    color: #ffffff;
+    font-size: 15px;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .ai-wholesale-gallery__cta-{{ ai_gen_id }}:hover,
+  .ai-wholesale-gallery__cta-{{ ai_gen_id }}:focus-visible {
+    background: #b94d00;
+    color: #ffffff;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-wholesale-gallery-{{ ai_gen_id }} {
+      padding-top: 18px;
+    }
+
+    .ai-wholesale-gallery__heading-{{ ai_gen_id }} {
+      font-size: 23px;
+    }
+
+    .ai-wholesale-gallery__grid-{{ ai_gen_id }} {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+  }
+{% endstyle %}
+
+<section class="ai-wholesale-gallery-{{ ai_gen_id }}" {{ block.shopify_attributes }} aria-labelledby="ai-wholesale-gallery-heading-{{ ai_gen_id }}">
+  <h2 id="ai-wholesale-gallery-heading-{{ ai_gen_id }}" class="ai-wholesale-gallery__heading-{{ ai_gen_id }}">Current wholesale lots from Burrabazar</h2>
+  <p class="ai-wholesale-gallery__intro-{{ ai_gen_id }}">Browse current JIVN products and click any thumbnail for pack, grade, and enquiry details.</p>
+
+  <div class="ai-wholesale-gallery__grid-{{ ai_gen_id }}">
+    {% for product in wholesale_collection.products limit: 6 %}
+      <article class="ai-wholesale-gallery__card-{{ ai_gen_id }}">
+        <a class="ai-wholesale-gallery__image-link-{{ ai_gen_id }}" href="{{ product.url }}" aria-label="View {{ product.title | escape }}">
+          {% if product.featured_image %}
+            <img src="{{ product.featured_image | image_url: width: 700 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" loading="lazy" width="700" height="700">
+          {% else %}
+            <div class="ai-wholesale-gallery__placeholder-{{ ai_gen_id }}">{{ 'product-apparel-1' | placeholder_svg_tag }}</div>
+          {% endif %}
+        </a>
+        <a class="ai-wholesale-gallery__title-{{ ai_gen_id }}" href="{{ product.url }}">{{ product.title | escape }}</a>
+      </article>
+    {% endfor %}
+  </div>
+
+  <a class="ai-wholesale-gallery__cta-{{ ai_gen_id }}" href="https://wa.me/916289484269">Ask today’s wholesale rate on WhatsApp →</a>
+</section>
+
+{% schema %}
+{
+  "name": "Wholesale product gallery",
+  "settings": [
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wholesale product gallery"
+    }
+  ],
+  "tag": null,
+  "class": "wholesale-product-gallery"
+}
+{% endschema %}

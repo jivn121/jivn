@@ -1,0 +1,91 @@
+{{ 'component-cart.css' | asset_url | stylesheet_tag }}
+{{ 'component-totals.css' | asset_url | stylesheet_tag }}
+<div class="gradient color-{{ section.settings.color_scheme }}{% if cart == empty %} is-empty{% endif %}" id="main-cart-footer" data-id="{{ section.id }}">
+  <div class="page-width"><div class="cart__footer isolate section-{{ section.id }}-padding">
+    <div class="cart__blocks">
+      <div class="jivn-delivery-fields">
+        <label for="JivnState">Delivery state</label><input id="JivnState" class="field__input" autocomplete="address-level1" placeholder="e.g. West Bengal">
+        <label for="JivnPin">Delivery PIN</label><input id="JivnPin" class="field__input" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="6-digit PIN">
+      </div>
+      <p class="caption">Indicative values only. Final spot price, GST, transport and dispatch are confirmed on enquiry. Quantity means complete selling packs.</p>
+      <div class="js-contents">
+        <div class="totals" style="margin-bottom:0.8rem;"><h3 class="totals__subtotal">Indicative Basket Value</h3><p class="totals__subtotal-value">{{ cart.total_price | money }}</p></div>
+        {%- if cart.total_price < 1000000 and cart != empty -%}<p class="jivn-min-note">Minimum order &#8377;10,000. Chhota order? Burrabazar counter par aaiye.</p>{%- endif -%}
+      </div>
+      <p class="jivn-prio-note"><b>Basket sabse pehle dekha jaata hai.</b> Office hours (Mon&ndash;Sat, 10:30&ndash;6:30) mein turant reply.</p>
+      <button type="button" class="button button--full-width jivn-wa-btn" onclick="jivnCartWhatsApp()" {% if cart == empty %}disabled{% endif %}>Send Enquiry on WhatsApp</button>
+      <p class="caption">WhatsApp: +91 62894 84269 &middot; sales@jivn.in</p>
+      <div id="cart-errors"></div>
+    </div>
+  </div></div>
+</div>
+<style>
+.jivn-delivery-fields{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1.2rem;margin-bottom:1.2rem}.jivn-delivery-fields label{font-weight:600}.jivn-delivery-fields .field__input{min-height:48px}.jivn-wa-btn{background:#075E54;color:#fff;border-color:#075E54;min-height:52px}.jivn-wa-btn:hover{background:#06483f;color:#fff}@media(max-width:749px){.jivn-delivery-fields{grid-template-columns:1fr}}
+.jivn-min-note{background:#FBE7E7;color:#8B1A1A;border-radius:10px;padding:10px 12px;font-size:1.35rem;margin:0 0 10px}
+.jivn-prio-note{background:#E6F2EF;color:#00634F;border-radius:10px;padding:10px 12px;font-size:1.35rem;margin:0 0 12px}
+.cart__ctas{display:none !important;}
+</style>
+<script>
+function jivnPackDetails(item, qty) {
+  var um=item.unit_price_measurement;
+  if(um&&Number(um.quantity_value)>0){
+    var n=Number(um.quantity_value),u=String(um.quantity_unit||'ITEM').toUpperCase();
+    return {pack:n+' '+u,total:(n*qty)+' '+u};
+  }
+  var title=item.variant_title||'';
+  var m=title.match(/(?:^|\s|\()([0-9]+(?:\.[0-9]+)?)\s*(KG|G|GM|PC|PCS|UNIT|UNITS|ITEM|DOZ|DOZEN|BUNDLE|BUNDLES|LTR|L)(?:\)|\s|$)/i);
+  if(!m)return {pack:title||'Pack as selected',total:'Confirm from selected pack'};
+  var n=parseFloat(m[1]),u=m[2].toUpperCase().replace('GM','G').replace('PCS','PC').replace('UNITS','UNIT');
+  return {pack:m[1]+' '+u,total:(n*qty)+' '+u};
+}
+function jivnMoney(paise){return '₹'+(paise/100).toLocaleString('en-IN',{maximumFractionDigits:2});}
+function jivnCartWhatsApp(){
+  var btn=document.querySelector('.jivn-wa-btn');
+  var state=document.getElementById('JivnState').value.trim();
+  var pin=document.getElementById('JivnPin').value.trim();
+  if(!state||!/^[0-9]{6}$/.test(pin)){
+    alert('Please enter delivery state and a valid 6-digit PIN.');
+    return;
+  }
+  if(btn){btn.disabled=true;btn.textContent='Preparing enquiry...';}
+  fetch('/cart.js',{credentials:'same-origin'})
+    .then(function(r){
+      if(!r.ok)throw new Error('Cart fetch failed: '+r.status);
+      return r.json();
+    })
+    .then(function(data){
+      if(!data.items||data.items.length===0){
+        alert('Your basket is empty. Please add products before sending an enquiry.');
+        return;
+      }
+      var msg='JIVN ENQUIRY BASKET\n\nNamaste JIVN, in products ka aaj ka spot rate quote kijiye:\n\n';
+      data.items.forEach(function(item,i){
+        var variant=item.variant_title&&item.variant_title!=='Default Title'?item.variant_title:'Pack as selected';
+        var pack=jivnPackDetails(item,item.quantity);
+        msg+=(i+1)+'. '+item.product_title+'\nVariant/pack: '+variant+'\nSKU: '+(item.sku||'Not listed')+'\nPack basis: '+pack.pack+'\nSelling packs: '+item.quantity+'\nTotal trade quantity: '+pack.total+'\nIndicative line value shown: '+jivnMoney(item.final_line_price)+'\n\n';
+      });
+      msg+='Delivery: '+state+' - '+pin+'\nIndicative basket value: '+jivnMoney(data.total_price)+'\n\nPlease confirm final spot price, MOQ, GST, transport and dispatch.\n\nSource: jivn.in/cart\nToken: IN-BASKET'+(window.jivnSharer?'~'+window.jivnSharer:'');
+      sessionStorage.setItem('jivnEnquiryPending','1');
+      location.assign('https://wa.me/916289484269?text='+encodeURIComponent(msg));
+    })
+    .catch(function(){
+      alert('Could not read your basket. Please check your connection and try again, or contact sales@jivn.in');
+    })
+    .finally(function(){
+      if(btn){btn.disabled=false;btn.textContent='Send Enquiry on WhatsApp';}
+    });
+}
+window.addEventListener('pageshow',function(e){
+  if(!e.persisted)return;
+  var btn=document.querySelector('.jivn-wa-btn');
+  if(!btn)return;
+  if(sessionStorage.getItem('jivnEnquiryPending')==='1'){
+    sessionStorage.removeItem('jivnEnquiryPending');
+    btn.disabled=false;
+    btn.textContent='Send Enquiry on WhatsApp';
+  }
+});
+</script>
+{% schema %}
+{"name":"t:sections.main-cart-footer.name","class":"cart__footer-wrapper","settings":[{"type":"color_scheme","id":"color_scheme","label":"t:sections.all.colors.label","default":"scheme-1"},{"type":"range","id":"padding_top","min":0,"max":100,"step":4,"unit":"px","label":"t:sections.all.padding.padding_top","default":40},{"type":"range","id":"padding_bottom","min":0,"max":100,"step":4,"unit":"px","label":"t:sections.all.padding.padding_bottom","default":40}],"blocks":[{"type":"subtotal","name":"t:sections.main-cart-footer.blocks.subtotal.name","limit":1},{"type":"buttons","name":"t:sections.main-cart-footer.blocks.buttons.name","limit":1},{"type":"@app"}]}
+{% endschema %}

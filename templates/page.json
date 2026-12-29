@@ -1,0 +1,41 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "blocks_G6NgAT": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_5dde5ca_Ugj9GF": {
+          "type": "ai_gen_block_5dde5ca",
+          "settings": {
+            "desktop_width_percent": 100
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_5dde5ca_Ugj9GF"
+      ],
+      "name": "JIVN video archive",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "blocks_G6NgAT"
+  ]
+}
