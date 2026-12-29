@@ -63,6 +63,7 @@
     var sid = panel.id.replace('JivnMode-', '');
     var b = document.getElementById('ProductSubmitButton-' + sid);
     var span = b && b.querySelector('span');
+    if (b) { b.classList.toggle('button--secondary', panel.dataset.mode === 'buy'); b.classList.toggle('button--primary', panel.dataset.mode !== 'buy'); }
     if (span && !b.disabled) span.textContent = panel.dataset.mode === 'buy' ? (S.addBuy || 'Add to basket') : (S.addRate || 'Add to Enquiry Basket');
   }
 
