@@ -9,6 +9,7 @@
     document.dispatchEvent(new CustomEvent('jivn:track', { detail: { event: 'basket_enquiry_sent', id: 'IN-BASKET' } }));
   Links with no Token line get one when tapped, so Hathi Bhai knows the page the buyer wrote from.
   Staff phones: open jivn.in/?staff=1 once and that browser is no longer counted in Google Analytics; ?staff=0 undoes it.
+  The same events go to Microsoft Clarity when it is installed; staff recordings there carry the tag visitor = staff.
   This must run before the Google tag loads, so keep it in the head, not deferred.
 {%- endcomment -%}
 <script>
@@ -30,7 +31,11 @@
         setTimeout(function () { n.remove(); }, 6000);
       });
     }
-    if (localStorage.getItem('jivnStaff') === '1') window['ga-disable-' + GA] = true;
+    if (localStorage.getItem('jivnStaff') === '1') {
+      window['ga-disable-' + GA] = true;
+      // Clarity still records staff phones, but marked, so they can be filtered out
+      window.addEventListener('load', function () { if (typeof window.clarity === 'function') window.clarity('set', 'visitor', 'staff'); });
+    }
   } catch (e) {}
 
   function send(name, params, tries) {
@@ -42,6 +47,8 @@
     var p = { send_to: GA, link_id: String(id || '').slice(0, 90), transport_type: 'beacon' };
     if (extra && extra.value > 0) { p.value = extra.value; p.currency = 'INR'; }
     send(name, p, 0);
+    // Microsoft Clarity (the Shopify app): the same event names, to filter recordings by
+    try { if (typeof window.clarity === 'function') { window.clarity('event', name); window.clarity('set', name, p.link_id); } } catch (e) {}
   }
 
   // The token for a link that has none: the product on a product page, otherwise the general one.
