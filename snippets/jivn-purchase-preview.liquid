@@ -1,0 +1,72 @@
+{% doc %}
+  Shows the Buy Now and enquiry choices in the unpublished catalog preview.
+  @param {object} variant - Selected product variant.
+  @param {string} section_id - The product section ID.
+{% enddoc %}
+
+{%- if theme.role == 'unpublished' and request.page_type == 'product' -%}
+  {%- capture buy_now_variant_ids -%}
+  47776486424739,47819433869475,47819443273891,47819443306659,47819443339427,47819443372195,47819448352931,47819448909987,
+  47819448942755,47819448975523,47819449008291,47819449041059,47819449106595,47819449139363,47819449172131,47819449204899,
+  47819455004835,47819455037603,47819455070371,47819455103139,47819455135907,47819455168675,47819455201443,47819465130147,
+  47819465162915,47819465195683,47819465228451,47819465261219,47819465490595,47819475452067,47819475484835,47819475648675,
+  47819475681443,47819475714211,47819475779747,47819475812515,47819475976355,47819476009123,47819486888099,47819491442851,
+  47819498586275,47819502289059,47819515723939,47819522408611,47819522441379,47819523260579,47819523227811,47819523195043,
+  48062987206819,47819523293347,47819523326115,47819523358883,47819523391651,47819523424419,47819523457187,47819523489955,
+  48016756342947,48071893319843,48103385464995,48103701807267,48103703773347,48103704920227,48103791165603,48103792541859,
+  48103794180259,48103942848675,48103967490211,48106092855459,48106757128355,48109600538787,48109628752035,48109666861219,
+  48109666926755,48109703463075,48109810876579,48117031731363,48130075099299,48155912143011,48179011453091,48179136233635,
+  48180224327843,67958491644067,67958493446307,67979763744931,68004512497827,68004513087651,68004513317027,68004513513635,
+  68004513874083,68004514070691,68023713988771,68023714021539,68023714054307,68023714119843,68023714152611,68023714185379,
+  68023714283683,68023714316451,68023714349219,68023714414755,68023714447523,68023714480291,68023714513059,68053543813283,
+  68054253273251,68270793162915,68310995501219,68311190634659,68311190667427,68311235330211,68344810602659
+  {%- endcapture -%}
+  {%- capture freight_quote_variant_ids -%}
+  47819475452067,47819475484835,47819475648675,47819475681443,47819475714211,47819475779747,47819475812515
+  {%- endcapture -%}
+
+  {%- assign buy_now_variants = buy_now_variant_ids | strip_newlines | remove: ' ' | split: ',' -%}
+  {%- assign freight_quote_variants = freight_quote_variant_ids | strip_newlines | remove: ' ' | split: ',' -%}
+  {%- assign variant_id = variant.id | append: '' -%}
+
+  <div id="JivnPurchasePreview-{{ section_id }}" class="jivn-purchase-preview" aria-live="polite">
+    {%- if variant != blank -%}
+      {%- if buy_now_variants contains variant_id -%}
+        <span class="badge jivn-purchase-preview__badge">{{ 'jivn.purchase_preview.buy_now' | t }}</span>
+        <p>{{ 'jivn.purchase_preview.minimum' | t }}</p>
+        <p>{{ 'jivn.purchase_preview.freight' | t }}</p>
+        {%- if freight_quote_variants contains variant_id -%}
+          <p>{{ 'jivn.purchase_preview.freight_quote' | t }}</p>
+        {%- endif -%}
+        {%- if variant.available -%}
+          <button class="button button--secondary" type="button" disabled>{{ 'jivn.purchase_preview.buy_now' | t }}</button>
+          <p>{{ 'jivn.purchase_preview.checkout_preview' | t }}</p>
+        {%- else -%}
+          <p>{{ 'products.product.sold_out' | t }}</p>
+        {%- endif -%}
+      {%- else -%}
+        <span class="badge">{{ 'jivn.purchase_preview.get_quote' | t }}</span>
+        <p>{{ 'jivn.purchase_preview.enquiry' | t }}</p>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .jivn-purchase-preview {
+    border: 1px solid rgba(var(--color-foreground), 0.2);
+    border-radius: 0.8rem;
+    margin: 1.6rem 0;
+    padding: 1.6rem;
+  }
+
+  .jivn-purchase-preview p {
+    margin: 0.8rem 0;
+  }
+
+  .jivn-purchase-preview__badge {
+    background: #075e54;
+    border-color: #075e54;
+    color: #fff;
+  }
+{% endstylesheet %}

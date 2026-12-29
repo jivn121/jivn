@@ -187,6 +187,7 @@ if (!customElements.get('product-info')) {
           this.updateVariantInputs(variant?.id);
 
           if (!variant) {
+            this.querySelector(`#JivnPurchasePreview-${this.dataset.section}`)?.classList.add('hidden');
             this.setUnavailable();
             return;
           }
@@ -203,6 +204,7 @@ if (!customElements.get('product-info')) {
           };
 
           updateSourceFromDestination('price');
+          updateSourceFromDestination('JivnPurchasePreview');
           updateSourceFromDestination('Sku', ({ classList }) => classList.contains('hidden'));
           updateSourceFromDestination('Inventory', ({ innerText }) => innerText === '');
           updateSourceFromDestination('Volume');

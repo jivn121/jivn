@@ -109,6 +109,17 @@
       "success_moderated": "Your comment was posted successfully. We will publish it in a little while, as our blog is moderated."
     }
   },
+  "jivn": {
+    "purchase_preview": {
+      "buy_now": "Buy Now",
+      "get_quote": "Get Quote",
+      "minimum": "₹10,000 minimum for Buy Now orders. Online ordering is planned for the 12 service states.",
+      "freight": "Pay for the products online. Sales confirms freight at actual cost before dispatch. Freight is usually payable to the carrier on delivery.",
+      "freight_quote": "For deliveries outside the service states, ask sales for a Gati or VRL quote.",
+      "checkout_preview": "Checkout is disabled in this preview.",
+      "enquiry": "Add this pack to the Enquiry Basket or ask for today’s rate on WhatsApp."
+    }
+  },
   "onboarding": {
     "product_title": "Wholesale product",
     "collection_title": "Your collection's name"

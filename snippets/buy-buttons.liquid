@@ -98,6 +98,7 @@
     </product-form>
 
     {%- comment -%} JIVN Quick Enquiry Buttons {%- endcomment -%}
+    {%- render 'jivn-purchase-preview', variant: product.selected_or_first_available_variant, section_id: section_id -%}
     {%- render 'jivn-enquiry-buttons', product: product -%}
 
   {%- else -%}
