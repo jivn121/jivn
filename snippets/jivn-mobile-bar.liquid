@@ -65,7 +65,7 @@
     wrap.innerHTML =
       '<a href="mailto:sales@jivn.in" aria-label="Email sales">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>sales@jivn.in</a>' +
-      '<a href="https://wa.me/916289484269" target="_blank" rel="noopener" aria-label="WhatsApp sales">' +
+      '<a href="{%- render 'jivn-wa-link', text: 'Namaste JIVN', tok: 'IN-KRETA-BAR', src: 'jivn.in (header)' -%}" target="_blank" rel="noopener" aria-label="WhatsApp sales">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>+91 62894 84269</a>';
     icons.insertBefore(wrap, icons.firstChild);
   });

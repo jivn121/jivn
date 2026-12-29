@@ -39,11 +39,13 @@ function jivnPackDetails(item, qty) {
   return {pack:m[1]+' '+u,total:(n*qty)+' '+u};
 }
 function jivnMoney(paise){return '₹'+(paise/100).toLocaleString('en-IN',{maximumFractionDigits:2});}
+function jivnTrack(event,id,value){document.dispatchEvent(new CustomEvent('jivn:track',{detail:{event:event,id:id,value:value}}));}
 function jivnCartWhatsApp(){
   var btn=document.querySelector('.jivn-wa-btn');
   var state=document.getElementById('JivnState').value.trim();
   var pin=document.getElementById('JivnPin').value.trim();
   if(!state||!/^[0-9]{6}$/.test(pin)){
+    jivnTrack('basket_enquiry_blocked',!state?(pin?'no-state':'no-state-no-pin'):(pin?'bad-pin':'no-pin'));
     alert('Please enter delivery state and a valid 6-digit PIN.');
     return;
   }
@@ -55,6 +57,7 @@ function jivnCartWhatsApp(){
     })
     .then(function(data){
       if(!data.items||data.items.length===0){
+        jivnTrack('basket_enquiry_blocked','empty-basket');
         alert('Your basket is empty. Please add products before sending an enquiry.');
         return;
       }
@@ -65,10 +68,12 @@ function jivnCartWhatsApp(){
         msg+=(i+1)+'. '+item.product_title+'\nVariant/pack: '+variant+'\nSKU: '+(item.sku||'Not listed')+'\nPack basis: '+pack.pack+'\nSelling packs: '+item.quantity+'\nTotal trade quantity: '+pack.total+'\nIndicative line value shown: '+jivnMoney(item.final_line_price)+'\n\n';
       });
       msg+='Delivery: '+state+' - '+pin+'\nIndicative basket value: '+jivnMoney(data.total_price)+'\n\nPlease confirm final spot price, MOQ, GST, transport and dispatch.\n\nSource: jivn.in/cart\nToken: IN-BASKET'+(window.jivnSharer?'~'+window.jivnSharer:'');
+      jivnTrack('basket_enquiry_sent','IN-BASKET',data.total_price/100);
       sessionStorage.setItem('jivnEnquiryPending','1');
       location.assign('https://wa.me/916289484269?text='+encodeURIComponent(msg));
     })
     .catch(function(){
+      jivnTrack('basket_enquiry_blocked','basket-not-read');
       alert('Could not read your basket. Please check your connection and try again, or contact sales@jivn.in');
     })
     .finally(function(){
