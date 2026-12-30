@@ -1464,7 +1464,7 @@
         "id": "jivn_online_payment",
         "label": "Online payment is live",
         "default": false,
-        "info": "Off: Buy Now orders are sent on WhatsApp at the fixed price. On: the cart shows Pay now and opens Shopify checkout. Turn on only after the payment gateway and bank transfer are set up and COD is off."
+        "info": "Keep off. JIVN takes payment by bank transfer only: Buy Now orders are sent on WhatsApp at the fixed price. On: the cart shows Pay now and opens Shopify checkout (needs a payment method set up and COD off)."
       },
       {
         "type": "number",

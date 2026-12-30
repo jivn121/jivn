@@ -553,7 +553,7 @@
       "pin_check": "Check",
       "goods_value": "Goods value",
       "buy_now": "Buy Now",
-      "freight_note": "Freight is extra, at the transporter's actual cost. We send you the freight amount before dispatch. Pay 100% in advance; no cash on delivery.",
+      "freight_note": "Freight is extra, at the transporter's actual cost. We send you the freight amount before dispatch. Pay 100% in advance by bank transfer (NEFT / RTGS / IMPS); no cash on delivery.",
       "zone_service": "Delivers to West Bengal, Odisha, Bihar, Jharkhand and the 8 North-East states.",
       "zone_gati": "Delivers to East and North-East India. Other states: by Gati or VRL, ask for a delivery quote.",
       "rate_intro": "This item's price changes with the market. Ask for today's rate on WhatsApp; we reply in office hours.",
@@ -567,8 +567,8 @@
       "goods_value": "Goods value (GST included)",
       "pay": "Pay now · secure checkout",
       "order_wa": "Place Buy Now order on WhatsApp",
-      "pay_soon": "Online payment is opening soon. Send this fixed-price order on WhatsApp; we confirm freight and share bank details for 100% advance payment.",
-      "freight": "Freight is extra, at actual cost, confirmed before dispatch. No cash on delivery.",
+      "pay_soon": "Send this fixed-price order on WhatsApp. We confirm freight and share our bank details. Pay 100% in advance by bank transfer (NEFT / RTGS / IMPS) before dispatch.",
+      "freight": "Freight is extra, at actual cost, confirmed before dispatch. Payment by bank transfer only. No cash on delivery.",
       "send_rate": "Send rate enquiry on WhatsApp"
     }
   }
