@@ -1477,7 +1477,7 @@
       { "type": "text", "id": "jivn_bank_name", "label": "Bank and branch", "default": "ICICI Bank Ltd., Posta Branch" },
       { "type": "text", "id": "jivn_bank_account", "label": "Account number", "default": "399805000936" },
       { "type": "text", "id": "jivn_bank_ifsc", "label": "IFSC", "default": "ICIC0003998" },
-      { "type": "textarea", "id": "jivn_pay_deadline", "label": "Payment deadline shown with the bank details", "default": "Unpaid orders are cancelled automatically at midnight the same day. If part of the amount is paid, the order is held for 48 hours." },
+      { "type": "textarea", "id": "jivn_pay_deadline", "label": "Payment deadline shown with the bank details", "default": "Unpaid orders are cancelled automatically at midnight the same day. If at least 10% is paid, the order is held for 48 hours. We dispatch only after full payment." },
       { "type": "text", "id": "jivn_upi_id", "label": "UPI ID (QR image: assets/jivn-bank-qr.png)", "default": "msmahabirstores.eazypay@icici" }
     ]
   }
