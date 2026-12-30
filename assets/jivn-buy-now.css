@@ -32,3 +32,16 @@
 .jivn-cart-box h3{margin:0 0 .6rem;font-size:1.6rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
 .jivn-cart-box .jivn-cart-warn{background:#FBE7E7;color:#8B1A1A;border-radius:8px;padding:.8rem 1rem;font-size:1.3rem;margin:.6rem 0}
 .cart-item .jivn-mode-badge{margin:.4rem 0;font-size:1rem}
+/* How to pay: bank transfer / UPI, no gateway */
+.jivn-pay{margin:1rem 0 0;border-top:1px solid rgba(44,26,14,.12);padding-top:1rem}
+.jivn-pay summary{font-weight:600;cursor:pointer;font-size:1.5rem;color:#075E54}
+.jivn-pay__first,.jivn-pay__utr{font-size:1.3rem;line-height:1.5;margin:.6rem 0}
+.jivn-pay__bank{margin:.6rem 0;display:grid;gap:.4rem}
+.jivn-pay__bank div{display:flex;justify-content:space-between;gap:1rem;font-size:1.4rem;border-bottom:1px dashed rgba(44,26,14,.12);padding:.3rem 0}
+.jivn-pay__bank dt{color:rgba(44,26,14,.7);margin:0}
+.jivn-pay__bank dd{margin:0;text-align:right;font-weight:600;word-break:break-all}
+.jivn-pay__copybtn{font:inherit;font-size:1.2rem;font-weight:500;border:1px solid #075E54;color:#075E54;background:#fff;border-radius:6px;padding:.1rem .7rem;margin-left:.4rem;cursor:pointer}
+.jivn-pay__qr{text-align:center;margin:.8rem 0}
+.jivn-pay__qr img{display:block;margin:0 auto;width:100%;max-width:240px;height:auto;image-rendering:crisp-edges;border-radius:8px;border:1px solid rgba(44,26,14,.1)}
+.jivn-pay__upi{display:block;margin-top:.4rem;font-size:1.3rem;color:#E8650A}
+.jivn-pay__deadline{font-size:1.3rem;line-height:1.5;margin:.6rem 0;background:#FFF4E5;color:#7A3E00;border-radius:8px;padding:.7rem 1rem}

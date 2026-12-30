@@ -198,3 +198,13 @@
     }
   });
 })();
+
+/* Copy buttons in the How to pay block */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.jivn-pay__copybtn');
+  if (!b) return;
+  var t = b.getAttribute('data-copy') || '';
+  var done = function () { var o = b.textContent; b.textContent = 'Copied'; setTimeout(function () { b.textContent = o; }, 1500); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, done);
+  else { var i = document.createElement('input'); i.value = t; document.body.appendChild(i); i.select(); try { document.execCommand('copy'); } catch (x) {} i.remove(); done(); }
+});
