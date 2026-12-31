@@ -1,0 +1,28 @@
+{%- comment -%}
+  JIVN payment details for Buy Now orders: bank transfer or UPI straight to the Mahabir Stores ICICI account.
+  No payment gateway. Shown in the cart's Buy Now box while "Online payment is live" is off.
+  Details come from theme settings (JIVN Buy Now group); the QR is assets/jivn-bank-qr.png (the bank's own QR).
+{%- endcomment -%}
+{%- comment -%} Same payment link as inside the bank's QR image (decoded 30 Dec 2026). Change both together. {%- endcomment -%}
+{%- assign jp_upi_link = 'upi://pay?pa=msmahabirstores.eazypay@icici&pn=MSMAHABIRSTORES&tr=EZYS9831024674&cu=INR&mc=5411' -%}
+<details class="jivn-pay" open>
+  <summary>{{ 'jivn.pay.title' | t }}</summary>
+  <p class="jivn-pay__first">{{ 'jivn.pay.first' | t }}</p>
+  <dl class="jivn-pay__bank">
+    <div><dt>{{ 'jivn.pay.name' | t }}</dt><dd>{{ settings.jivn_bank_holder }}</dd></div>
+    <div><dt>{{ 'jivn.pay.bank' | t }}</dt><dd>{{ settings.jivn_bank_name }}</dd></div>
+    <div><dt>{{ 'jivn.pay.account' | t }}</dt><dd><span class="jivn-pay__copy">{{ settings.jivn_bank_account }}</span> <button type="button" class="jivn-pay__copybtn" data-copy="{{ settings.jivn_bank_account }}">{{ 'jivn.pay.copy' | t }}</button></dd></div>
+    <div><dt>IFSC</dt><dd><span class="jivn-pay__copy">{{ settings.jivn_bank_ifsc }}</span> <button type="button" class="jivn-pay__copybtn" data-copy="{{ settings.jivn_bank_ifsc }}">{{ 'jivn.pay.copy' | t }}</button></dd></div>
+    {%- if settings.jivn_upi_id != blank -%}
+    <div><dt>UPI ID</dt><dd><span class="jivn-pay__copy">{{ settings.jivn_upi_id }}</span> <button type="button" class="jivn-pay__copybtn" data-copy="{{ settings.jivn_upi_id }}">{{ 'jivn.pay.copy' | t }}</button></dd></div>
+    {%- endif -%}
+  </dl>
+  {%- if settings.jivn_upi_id != blank -%}
+  <div class="jivn-pay__qr">
+    <img src="{{ 'jivn-bank-qr.png' | asset_url }}" alt="{{ 'jivn.pay.qr_alt' | t }}" width="495" height="525" loading="lazy">
+    <a class="jivn-pay__upi" href="{{ jp_upi_link }}">{{ 'jivn.pay.upi_app' | t }}</a>
+  </div>
+  {%- endif -%}
+  {%- if settings.jivn_pay_deadline != blank -%}<p class="jivn-pay__deadline">{{ settings.jivn_pay_deadline }}</p>{%- endif -%}
+  <p class="jivn-pay__utr">{{ 'jivn.pay.utr' | t }}</p>
+</details>

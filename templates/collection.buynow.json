@@ -1,0 +1,27 @@
+{
+  "sections": {
+    "banner": {
+      "type": "main-collection-banner",
+      "settings": {
+        "show_collection_description": true,
+        "show_collection_image": false,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "tabs": {
+      "type": "jivn-mode-tabs",
+      "settings": {}
+    },
+    "grid": {
+      "type": "jivn-mode-grid",
+      "settings": {
+        "mode": "buy"
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "tabs",
+    "grid"
+  ]
+}

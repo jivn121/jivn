@@ -3,17 +3,75 @@
 <div class="gradient color-{{ section.settings.color_scheme }}{% if cart == empty %} is-empty{% endif %}" id="main-cart-footer" data-id="{{ section.id }}">
   <div class="page-width"><div class="cart__footer isolate section-{{ section.id }}-padding">
     <div class="cart__blocks">
+      {%- liquid
+        assign jb_buy_total = 0
+        assign jb_buy_count = 0
+        assign jb_rate_count = 0
+        assign jb_gati = false
+        assign jb_step_bad = false
+        for item in cart.items
+          if item.variant.metafields.jivn.sale_mode.value == 'Buy Now'
+            assign jb_buy_total = jb_buy_total | plus: item.final_line_price
+            assign jb_buy_count = jb_buy_count | plus: 1
+            if item.variant.metafields.jivn.delivery_zone.value == 'Gati-VRL on request'
+              assign jb_gati = true
+            endif
+            assign jb_step = item.variant.metafields.jivn.min_qty.value | default: 1
+            assign jb_rem = item.quantity | modulo: jb_step
+            if jb_rem != 0
+              assign jb_step_bad = true
+            endif
+          else
+            assign jb_rate_count = jb_rate_count | plus: 1
+          endif
+        endfor
+        assign jb_min = settings.jivn_min_order | default: 10000 | times: 100
+      -%}
       <div class="jivn-delivery-fields">
         <label for="JivnState">Delivery state</label><input id="JivnState" class="field__input" autocomplete="address-level1" placeholder="e.g. West Bengal">
         <label for="JivnPin">Delivery PIN</label><input id="JivnPin" class="field__input" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="6-digit PIN">
       </div>
-      <p class="caption">Indicative values only. Final spot price, GST, transport and dispatch are confirmed on enquiry. Quantity means complete selling packs.</p>
+      <p class="jivn-pin__status" id="JivnCartPinStatus" role="status" aria-live="polite"></p>
+
       <div class="js-contents">
-        <div class="totals" style="margin-bottom:0.8rem;"><h3 class="totals__subtotal">Indicative Basket Value</h3><p class="totals__subtotal-value">{{ cart.total_price | money }}</p></div>
-        {%- if cart.total_price < 1000000 and cart != empty -%}<p class="jivn-min-note">Minimum order &#8377;10,000. Chhota order? Burrabazar counter par aaiye.</p>{%- endif -%}
+      <script type="application/json" id="JivnCartModes">{
+        {%- for item in cart.items -%}"{{ item.key }}":{"mode":"{% if item.variant.metafields.jivn.sale_mode.value == 'Buy Now' %}buy{% else %}rate{% endif %}","gati":{% if item.variant.metafields.jivn.delivery_zone.value == 'Gati-VRL on request' %}true{% else %}false{% endif %}}{% unless forloop.last %},{% endunless %}{%- endfor -%}
+      }</script>
+      {%- if jb_buy_count > 0 -%}
+        <div class="jivn-cart-box jivn-cart-box--buy" id="JivnBuyBox" data-total="{{ jb_buy_total }}" data-min="{{ jb_min }}" data-rate-count="{{ jb_rate_count }}" data-gati="{{ jb_gati }}" data-step-bad="{{ jb_step_bad }}" data-live="{{ settings.jivn_online_payment }}">
+          <h3><span class="jivn-mode-badge jivn-mode-badge--buy">{{ 'jivn.mode.buy_now' | t }}</span> {{ 'jivn.cart.buy_heading' | t }} ({{ jb_buy_count }})</h3>
+          <div class="jivn-total">
+            <div class="jivn-total__row"><span>{{ 'jivn.cart.goods_value' | t }}</span><strong>{{ jb_buy_total | money }}</strong></div>
+            <div class="jivn-total__bar"><span class="jivn-total__fill" style="width:{% if jb_buy_total >= jb_min %}100{% else %}{{ jb_buy_total | times: 100 | divided_by: jb_min }}{% endif %}%"></span></div>
+            <p class="jivn-total__msg">{% if jb_buy_total >= jb_min %}Minimum order met.{% else %}Add {{ jb_min | minus: jb_buy_total | money }} more of Buy Now items to reach the {{ jb_min | money_without_trailing_zeros }} minimum. Chhota order? Burrabazar counter par aaiye.{% endif %}</p>
+          </div>
+          {%- if jb_rate_count > 0 and settings.jivn_online_payment -%}<p class="jivn-cart-warn">Today's Rate items can't be paid online. Send them as a rate enquiry below and remove them from the basket, then pay for the Buy Now items.</p>{%- endif -%}
+          {%- if jb_step_bad -%}<p class="jivn-cart-warn">Sachets are sold in bundles of 10. Please make the sachet quantity a multiple of 10.</p>{%- endif -%}
+          <p class="jivn-cart-warn" id="JivnBuyZoneWarn" hidden></p>
+          {%- if settings.jivn_online_payment -%}
+            <button type="submit" name="checkout" form="cart" class="button button--full-width jivn-pay-btn" id="JivnPayBtn" disabled>{{ 'jivn.cart.pay' | t }}</button>
+          {%- else -%}
+            <p class="caption">{{ 'jivn.cart.pay_soon' | t }}</p>
+            <button type="button" class="button button--full-width jivn-pay-btn" id="JivnPayBtn" onclick="jivnCartWhatsApp('buy')" disabled>{{ 'jivn.cart.order_wa' | t }}</button>
+          {%- endif -%}
+          <p class="caption">{{ 'jivn.cart.freight' | t }}</p>
+          {%- unless settings.jivn_online_payment -%}{%- render 'jivn-pay-details' -%}{%- endunless -%}
+        </div>
+      {%- endif -%}
+
+      {%- if jb_rate_count > 0 or cart == empty -%}
+      <div class="jivn-cart-box" id="JivnRateBox">
+        {%- if jb_buy_count > 0 -%}<h3><span class="jivn-mode-badge jivn-mode-badge--rate">{{ 'jivn.mode.todays_rate' | t }}</span> {{ 'jivn.cart.rate_heading' | t }} ({{ jb_rate_count }})</h3>{%- endif -%}
+        <p class="caption">Indicative values only. Final spot price, GST, transport and dispatch are confirmed on enquiry. Quantity means complete selling packs.</p>
+        <div>
+          <div class="totals" style="margin-bottom:0.8rem;"><h3 class="totals__subtotal">Indicative Basket Value</h3><p class="totals__subtotal-value">{{ cart.total_price | minus: jb_buy_total | money }}</p></div>
+          {%- if jb_buy_count == 0 and cart.total_price < 1000000 and cart != empty -%}<p class="jivn-min-note">Minimum order &#8377;10,000. Chhota order? Burrabazar counter par aaiye.</p>{%- endif -%}
+        </div>
+        <p class="jivn-prio-note"><b>Basket sabse pehle dekha jaata hai.</b> Office hours (Mon&ndash;Sat, 10:30&ndash;6:30) mein turant reply.</p>
+        <button type="button" class="button button--full-width jivn-wa-btn" onclick="jivnCartWhatsApp('rate')" {% if cart == empty %}disabled{% endif %}>Send Enquiry on WhatsApp</button>
       </div>
-      <p class="jivn-prio-note"><b>Basket sabse pehle dekha jaata hai.</b> Office hours (Mon&ndash;Sat, 10:30&ndash;6:30) mein turant reply.</p>
-      <button type="button" class="button button--full-width jivn-wa-btn" onclick="jivnCartWhatsApp()" {% if cart == empty %}disabled{% endif %}>Send Enquiry on WhatsApp</button>
+      {%- endif -%}
+      </div>
       <p class="caption">WhatsApp: +91 62894 84269 &middot; sales@jivn.in</p>
       <div id="cart-errors"></div>
     </div>
@@ -39,9 +97,12 @@ function jivnPackDetails(item, qty) {
   return {pack:m[1]+' '+u,total:(n*qty)+' '+u};
 }
 function jivnMoney(paise){return '₹'+(paise/100).toLocaleString('en-IN',{maximumFractionDigits:2});}
+function jivnCartModes(){try{return JSON.parse(document.getElementById('JivnCartModes').textContent);}catch(e){return {};}}
 function jivnTrack(event,id,value){document.dispatchEvent(new CustomEvent('jivn:track',{detail:{event:event,id:id,value:value}}));}
-function jivnCartWhatsApp(){
-  var btn=document.querySelector('.jivn-wa-btn');
+function jivnCartWhatsApp(mode){
+  mode=mode||'rate';
+  var btn=mode==='buy'?document.getElementById('JivnPayBtn'):document.querySelector('.jivn-wa-btn');
+  var label=btn?btn.textContent:'';
   var state=document.getElementById('JivnState').value.trim();
   var pin=document.getElementById('JivnPin').value.trim();
   if(!state||!/^[0-9]{6}$/.test(pin)){
@@ -49,26 +110,38 @@ function jivnCartWhatsApp(){
     alert('Please enter delivery state and a valid 6-digit PIN.');
     return;
   }
-  if(btn){btn.disabled=true;btn.textContent='Preparing enquiry...';}
+  if(btn){btn.disabled=true;btn.textContent='Preparing message...';}
+  var modes=jivnCartModes();
   fetch('/cart.js',{credentials:'same-origin'})
     .then(function(r){
       if(!r.ok)throw new Error('Cart fetch failed: '+r.status);
       return r.json();
     })
     .then(function(data){
-      if(!data.items||data.items.length===0){
+      var items=(data.items||[]).filter(function(it){var m=modes[it.key];return (m?m.mode:'rate')===mode;});
+      if(items.length===0){
         jivnTrack('basket_enquiry_blocked','empty-basket');
         alert('Your basket is empty. Please add products before sending an enquiry.');
         return;
       }
-      var msg='JIVN ENQUIRY BASKET\n\nNamaste JIVN, in products ka aaj ka spot rate quote kijiye:\n\n';
-      data.items.forEach(function(item,i){
+      var msg, total=0;
+      if(mode==='buy'){
+        msg='JIVN BUY NOW ORDER\n\nNamaste JIVN, yeh fixed-price order confirm kijiye. Freight batayiye, main 100% advance pay karunga:\n\n';
+      } else {
+        msg='JIVN ENQUIRY BASKET\n\nNamaste JIVN, in products ka aaj ka spot rate quote kijiye:\n\n';
+      }
+      items.forEach(function(item,i){
+        total+=item.final_line_price;
         var variant=item.variant_title&&item.variant_title!=='Default Title'?item.variant_title:'Pack as selected';
         var pack=jivnPackDetails(item,item.quantity);
-        msg+=(i+1)+'. '+item.product_title+'\nVariant/pack: '+variant+'\nSKU: '+(item.sku||'Not listed')+'\nPack basis: '+pack.pack+'\nSelling packs: '+item.quantity+'\nTotal trade quantity: '+pack.total+'\nIndicative line value shown: '+jivnMoney(item.final_line_price)+'\n\n';
+        msg+=(i+1)+'. '+item.product_title+'\nVariant/pack: '+variant+'\nSKU: '+(item.sku||'Not listed')+'\nPack basis: '+pack.pack+'\nSelling packs: '+item.quantity+'\nTotal trade quantity: '+pack.total+'\n'+(mode==='buy'?'Fixed line value: ':'Indicative line value shown: ')+jivnMoney(item.final_line_price)+'\n\n';
       });
-      msg+='Delivery: '+state+' - '+pin+'\nIndicative basket value: '+jivnMoney(data.total_price)+'\n\nPlease confirm final spot price, MOQ, GST, transport and dispatch.\n\nSource: jivn.in/cart\nToken: IN-BASKET'+(window.jivnSharer?'~'+window.jivnSharer:'');
-      jivnTrack('basket_enquiry_sent','IN-BASKET',data.total_price/100);
+      if(mode==='buy'){
+        msg+='Delivery: '+state+' - '+pin+'\nGoods value (GST incl.): '+jivnMoney(total)+'\n\nFreight at actuals, extra. No COD.\n\nSource: jivn.in/cart\nToken: IN-BUYNOW'+(window.jivnSharer?'~'+window.jivnSharer:'');
+      } else {
+        msg+='Delivery: '+state+' - '+pin+'\nIndicative basket value: '+jivnMoney(total)+'\n\nPlease confirm final spot price, MOQ, GST, transport and dispatch.\n\nSource: jivn.in/cart\nToken: IN-BASKET'+(window.jivnSharer?'~'+window.jivnSharer:'');
+      }
+      jivnTrack('basket_enquiry_sent',mode==='buy'?'IN-BUYNOW':'IN-BASKET',total/100);
       sessionStorage.setItem('jivnEnquiryPending','1');
       location.assign('https://wa.me/916289484269?text='+encodeURIComponent(msg));
     })
@@ -77,9 +150,38 @@ function jivnCartWhatsApp(){
       alert('Could not read your basket. Please check your connection and try again, or contact sales@jivn.in');
     })
     .finally(function(){
-      if(btn){btn.disabled=false;btn.textContent='Send Enquiry on WhatsApp';}
+      if(btn){btn.textContent=label;jivnCartCheck();if(mode==='rate')btn.disabled=false;}
     });
 }
+function jivnCartCheck(){
+  var pinEl=document.getElementById('JivnPin'),stEl=document.getElementById('JivnState');
+  if(!pinEl)return;
+  var pin=pinEl.value.replace(/\D/g,'').slice(0,6); if(pinEl.value!==pin)pinEl.value=pin;
+  var p=window.jivnPinState?window.jivnPinState(pin):{valid:/^[0-9]{6}$/.test(pin),inZone:true,state:''};
+  try{if(pin.length===6)localStorage.setItem('jivnPin',pin);}catch(e){}
+  if(p.valid&&p.state&&stEl&&!stEl.value)stEl.value=p.state.indexOf('/')>0?'':p.state;
+  var status=document.getElementById('JivnCartPinStatus');
+  var box=document.getElementById('JivnBuyBox');
+  if(status){
+    status.className='jivn-pin__status';
+    status.textContent=!pin?'':(!p.valid?'Please enter a valid 6-digit PIN code.':(p.inZone?'We deliver to '+(p.state||'your area')+'. Freight is extra, at actual cost.':'This PIN is outside West Bengal, Odisha, Bihar, Jharkhand and the North-East.'));
+    if(pin)status.classList.add(p.valid&&p.inZone?'is-ok':'is-bad');
+  }
+  if(!box)return;
+  var btn=document.getElementById('JivnPayBtn'),warn=document.getElementById('JivnBuyZoneWarn');
+  var ok=p.valid&&p.inZone&&Number(box.dataset.total)>=Number(box.dataset.min)&&box.dataset.stepBad!=='true';
+  if(box.dataset.live==='true'&&Number(box.dataset.rateCount)>0)ok=false;
+  warn.hidden=true;
+  if(p.valid&&!p.inZone){
+    warn.hidden=false;
+    warn.innerHTML=box.dataset.gati==='true'
+      ?'Online orders deliver only to East and North-East India. Dhuna can go by Gati or VRL: <a href="#" onclick="jivnCartWhatsApp(\'buy\');return false;">send the order on WhatsApp for a delivery quote</a>.'
+      :'Online orders deliver only to East and North-East India. <a href="'+(window.jivnWaLink?window.jivnWaLink('Namaste JIVN, mere basket ke Buy Now items ke liye baat karni hai.\nDelivery PIN: '+pin,'jivn.in/cart','IN-BASKET'):'https://wa.me/916289484269')+'" target="_blank" rel="noopener">Chat with sales on WhatsApp</a>.';
+  }
+  if(btn)btn.disabled=!ok;
+}
+document.addEventListener('input',function(e){if(e.target&&(e.target.id==='JivnPin'||e.target.id==='JivnState'))jivnCartCheck();});
+document.addEventListener('DOMContentLoaded',function(){if(typeof subscribe==='function'&&typeof PUB_SUB_EVENTS!=='undefined'){subscribe(PUB_SUB_EVENTS.cartUpdate,function(){setTimeout(jivnCartCheck,300);});}var pinEl=document.getElementById('JivnPin');try{if(pinEl&&!pinEl.value)pinEl.value=localStorage.getItem('jivnPin')||'';}catch(e){}jivnCartCheck();});
 window.addEventListener('pageshow',function(e){
   if(!e.persisted)return;
   var btn=document.querySelector('.jivn-wa-btn');

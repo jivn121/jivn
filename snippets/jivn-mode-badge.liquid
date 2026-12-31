@@ -1,0 +1,32 @@
+{%- comment -%}
+  JIVN Buy Now / Today's Rate badge.
+  Pass variant: for one pack, or product: for a catalogue card (mixed products say "some packs").
+  Mode comes from the variant metafield jivn.sale_mode ("Buy Now"); anything else is Today's Rate.
+{%- endcomment -%}
+{%- liquid
+  assign jb_buy = 0
+  assign jb_all = 0
+  if variant
+    assign jb_all = 1
+    if variant.metafields.jivn.sale_mode.value == 'Buy Now'
+      assign jb_buy = 1
+    endif
+  elsif product
+    for v in product.variants
+      assign jb_all = jb_all | plus: 1
+      if v.metafields.jivn.sale_mode.value == 'Buy Now'
+        assign jb_buy = jb_buy | plus: 1
+      endif
+    endfor
+  endif
+-%}
+{%- if jb_all > 0 -%}
+  {%- if jb_buy == jb_all -%}
+    <span class="jivn-mode-badge jivn-mode-badge--buy">{{ 'jivn.mode.buy_now' | t }}</span>
+  {%- elsif jb_buy > 0 -%}
+    <span class="jivn-mode-badge jivn-mode-badge--buy">{{ 'jivn.mode.buy_now_some' | t }}</span>
+    <span class="jivn-mode-badge jivn-mode-badge--rate">{{ 'jivn.mode.todays_rate' | t }}</span>
+  {%- else -%}
+    <span class="jivn-mode-badge jivn-mode-badge--rate">{{ 'jivn.mode.todays_rate' | t }}</span>
+  {%- endif -%}
+{%- endif -%}

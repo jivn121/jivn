@@ -537,5 +537,51 @@
       "send_on": "YYYY-MM-DD",
       "send_on_label": "Send on (optional)"
     }
+  },
+  "jivn": {
+    "mode": {
+      "buy_now": "Buy Now",
+      "buy_now_some": "Buy Now · some packs",
+      "todays_rate": "Today's Rate"
+    },
+    "panel": {
+      "per": "per",
+      "gst_incl": "Price includes GST · ex-warehouse Kolkata",
+      "step_note": "Sold in bundles of {{ step }}. Quantity goes up in steps of {{ step }}.",
+      "pin_label": "Delivery PIN code",
+      "pin_placeholder": "6-digit PIN",
+      "pin_check": "Check",
+      "goods_value": "Goods value",
+      "buy_now": "Buy Now",
+      "freight_note": "Freight is extra, at the transporter's actual cost. We send you the freight amount before dispatch. Pay 100% in advance by bank transfer or UPI to our bank account; no cash on delivery.",
+      "zone_service": "Delivers to West Bengal, Odisha, Bihar, Jharkhand and the 8 North-East states.",
+      "zone_gati": "Delivers to East and North-East India. Other states: by Gati or VRL, ask for a delivery quote.",
+      "rate_intro": "This item's price changes with the market. Ask for today's rate on WhatsApp; we reply in office hours.",
+      "indicative": "Last indicative price",
+      "get_rate": "Get Today's Rate on WhatsApp",
+      "rate_fine": "You can also add it to the Enquiry Basket and send all items in one WhatsApp message."
+    },
+    "cart": {
+      "buy_heading": "Buy Now items",
+      "rate_heading": "Today's Rate items",
+      "goods_value": "Goods value (GST included)",
+      "pay": "Pay now · secure checkout",
+      "order_wa": "Place Buy Now order on WhatsApp",
+      "pay_soon": "Send this fixed-price order on WhatsApp. We confirm the order and freight, then you pay 100% in advance by bank transfer or UPI before dispatch.",
+      "freight": "Freight is extra, at actual cost, confirmed before dispatch. Payment by bank transfer or UPI to our bank account only. No cash on delivery.",
+      "send_rate": "Send rate enquiry on WhatsApp"
+    },
+    "pay": {
+      "title": "How to pay",
+      "first": "Pay only after we confirm your order and freight on WhatsApp. Then pay 100% of the goods value to our bank account by NEFT, RTGS, IMPS or UPI.",
+      "name": "Account name",
+      "bank": "Bank",
+      "account": "Account no.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "qr_alt": "Mahabir Stores ICICI Bank UPI QR code",
+      "upi_app": "Open UPI app",
+      "utr": "After paying, send the UTR / reference number or a screenshot on WhatsApp 6289484269. We dispatch once the money reaches our account."
+    }
   }
 }

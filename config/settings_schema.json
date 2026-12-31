@@ -1451,5 +1451,34 @@
         "default": "scheme-1"
       }
     ]
+  },
+  {
+    "name": "JIVN Buy Now",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Which packs are Buy Now is set per variant in Products → variant → Metafields → Sale mode. Blank or Get Quote = Today's Rate."
+      },
+      {
+        "type": "checkbox",
+        "id": "jivn_online_payment",
+        "label": "Online payment is live",
+        "default": false,
+        "info": "Keep off. JIVN takes payment by bank transfer only: Buy Now orders are sent on WhatsApp at the fixed price. On: the cart shows Pay now and opens Shopify checkout (needs a payment method set up and COD off)."
+      },
+      {
+        "type": "number",
+        "id": "jivn_min_order",
+        "label": "Minimum Buy Now order (₹, goods only)",
+        "default": 10000
+      },
+      { "type": "header", "content": "Bank details shown to Buy Now buyers" },
+      { "type": "text", "id": "jivn_bank_holder", "label": "Account name", "default": "Mahabir Stores" },
+      { "type": "text", "id": "jivn_bank_name", "label": "Bank and branch", "default": "ICICI Bank Ltd., Posta Branch" },
+      { "type": "text", "id": "jivn_bank_account", "label": "Account number", "default": "399805000936" },
+      { "type": "text", "id": "jivn_bank_ifsc", "label": "IFSC", "default": "ICIC0003998" },
+      { "type": "textarea", "id": "jivn_pay_deadline", "label": "Payment deadline shown with the bank details", "default": "Pay by midnight: orders placed before 6 PM by midnight the same day, orders placed after 6 PM by midnight the next day. Unpaid orders are then cancelled automatically. If at least 10% is paid, the order is held for 48 hours. We dispatch only after full payment." },
+      { "type": "text", "id": "jivn_upi_id", "label": "UPI ID (QR image: assets/jivn-bank-qr.png)", "default": "msmahabirstores.eazypay@icici" }
+    ]
   }
 ]

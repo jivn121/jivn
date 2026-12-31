@@ -1,0 +1,82 @@
+{%- comment -%}
+  JIVN pack panel under the variant picker. Rendered server-side for the selected pack
+  and swapped in on variant change by assets/jivn-buy-now.js (element id JivnMode-<section id>).
+  Buy Now pack: fixed price, delivery PIN check, goods value, ₹10,000 minimum, Buy Now button.
+  Other packs: Get Today's Rate on WhatsApp (enquiry basket still works through Add to basket).
+{%- endcomment -%}
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign is_buy = false
+  if v.metafields.jivn.sale_mode.value == 'Buy Now'
+    assign is_buy = true
+  endif
+  assign is_gati = false
+  if v.metafields.jivn.delivery_zone.value == 'Gati-VRL on request'
+    assign is_gati = true
+  endif
+  assign step = v.metafields.jivn.min_qty.value | default: 1
+  assign min_order = settings.jivn_min_order | default: 10000
+  assign pack_name = v.title
+  if v.title == 'Default Title'
+    assign pack_name = product.title
+  endif
+  assign rate_uom = v.metafields.custom.price_per_uom.value
+  assign uom = v.metafields.custom.uom.value
+-%}
+<div
+  id="JivnMode-{{ section_id }}"
+  class="jivn-panel {% if is_buy %}jivn-panel--buy{% else %}jivn-panel--rate{% endif %}"
+  data-mode="{% if is_buy %}buy{% else %}rate{% endif %}"
+  data-gati="{{ is_gati }}"
+  data-step="{{ step }}"
+  data-price="{{ v.price }}"
+  data-variant-id="{{ v.id }}"
+  data-available="{{ v.available }}"
+  data-min-order="{{ min_order | times: 100 }}"
+  data-product="{{ product.title | escape }}"
+  data-pack="{{ pack_name | escape }}"
+  data-sku="{{ v.sku | escape }}"
+>
+  <div class="jivn-panel__head">
+    {%- render 'jivn-mode-badge', variant: v -%}
+    <span class="jivn-panel__sku">{% if v.sku != blank %}SKU {{ v.sku }}{% endif %}</span>
+  </div>
+
+  {%- if is_buy -%}
+    <p class="jivn-panel__price"><strong>{{ v.price | money }}</strong> <span>{{ 'jivn.panel.per' | t }} {{ pack_name }}</span></p>
+    {%- if rate_uom != blank -%}<p class="jivn-panel__sub">{{ rate_uom | times: 100 | money }} / {{ uom | default: 'kg' | downcase }} · {{ 'jivn.panel.gst_incl' | t }}</p>{%- else -%}<p class="jivn-panel__sub">{{ 'jivn.panel.gst_incl' | t }}</p>{%- endif -%}
+    {%- if step > 1 -%}<p class="jivn-panel__note">{{ 'jivn.panel.step_note' | t: step: step }}</p>{%- endif -%}
+
+    <div class="jivn-pin">
+      <label for="JivnPinInput-{{ section_id }}">{{ 'jivn.panel.pin_label' | t }}</label>
+      <div class="jivn-pin__row">
+        <input id="JivnPinInput-{{ section_id }}" class="field__input jivn-pin__input" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="{{ 'jivn.panel.pin_placeholder' | t }}">
+        <button type="button" class="button button--secondary jivn-pin__btn">{{ 'jivn.panel.pin_check' | t }}</button>
+      </div>
+      <p class="jivn-pin__status" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="jivn-total">
+      <div class="jivn-total__row"><span>{{ 'jivn.panel.goods_value' | t }}</span><strong class="jivn-total__value">{{ v.price | money }}</strong></div>
+      <div class="jivn-total__bar"><span class="jivn-total__fill"></span></div>
+      <p class="jivn-total__msg"></p>
+    </div>
+
+    <button type="button" class="button button--full-width jivn-buy-btn">{{ 'jivn.panel.buy_now' | t }}</button>
+    <a class="button button--full-width button--secondary jivn-alt-btn" href="#" target="_blank" rel="noopener" hidden></a>
+    <p class="jivn-panel__fine">{{ 'jivn.panel.freight_note' | t }}</p>
+    <p class="jivn-panel__fine">{% if is_gati %}{{ 'jivn.panel.zone_gati' | t }}{% else %}{{ 'jivn.panel.zone_service' | t }}{% endif %}</p>
+  {%- else -%}
+    <p class="jivn-panel__sub">{{ 'jivn.panel.rate_intro' | t }}</p>
+    {%- if v.price > 0 -%}<p class="jivn-panel__sub">{{ 'jivn.panel.indicative' | t }}: <strong>{{ v.price | money }}</strong>{% if rate_uom != blank %} · {{ rate_uom | times: 100 | money }} / {{ uom | default: 'kg' | downcase }}{% endif %}</p>{%- endif -%}
+    <div class="jivn-pin">
+      <label for="JivnPinInput-{{ section_id }}">{{ 'jivn.panel.pin_label' | t }}</label>
+      <input id="JivnPinInput-{{ section_id }}" class="field__input jivn-pin__input" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="{{ 'jivn.panel.pin_placeholder' | t }}">
+    </div>
+    {%- assign jr_text = 'Namaste JIVN, mujhe ' | append: product.title | append: ' (' | append: pack_name | append: ') ka aaj ka rate chahiye.|SKU: ' | append: v.sku -%}
+    {%- assign jr_src = 'jivn.in/products/' | append: product.handle -%}
+    {%- assign jr_tok = 'IN-KRETA-' | append: product.handle | upcase -%}
+    <a class="button button--full-width jivn-rate-btn" href="{%- render 'jivn-wa-link', text: jr_text, src: jr_src, tok: jr_tok -%}" target="_blank" rel="noopener">{{ 'jivn.panel.get_rate' | t }}</a>
+    <p class="jivn-panel__fine">{{ 'jivn.panel.rate_fine' | t }}</p>
+  {%- endif -%}
+</div>

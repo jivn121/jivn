@@ -114,7 +114,7 @@
                           modal_id: cart_disclosure_modal_id
                         -%}
                       </div>
-                      {%- if item.sku != blank -%}<p class="product-option">SKU: {{ item.sku }}</p>{%- endif -%}
+                      {%- if item.sku != blank -%}<p class="product-option">SKU: {{ item.sku }}</p>{%- endif -%}{%- render 'jivn-mode-badge', variant: item.variant -%}
 
                       {%- if item.original_price != item.final_price -%}
                         <div class="cart-item__discounted-prices">
